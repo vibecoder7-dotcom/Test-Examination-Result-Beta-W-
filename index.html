@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script>
+/* ====== FIREBASE SETUP ======
+   Paste your Firebase web-app config here (Firebase console > Project settings > Your apps > Web).
+   While the values below are placeholders, the site runs in LOCAL DEMO MODE (student PIN login on this device, no teacher sign-in). */
+window.FIREBASE_CONFIG={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT_ID",storageBucket:"YOUR_PROJECT.appspot.com",messagingSenderId:"YOUR_SENDER_ID",appId:"YOUR_APP_ID"};
+</script>
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f8f8f6">
+<script>try{var _t=localStorage.getItem("ter:theme");if(_t==="dark"||_t==="light")document.documentElement.dataset.theme=_t}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f8f6">
+<title>TEST EXAMINATION RESULT</title>
+<meta name="claude:search" content="Test Examination Result is a school marksheet tool. A student enters name, roll, section and marks in seven subjects; it computes the total out of 700 (630 written plus 70 internal), percentage and grade, ranks subjects, shows charts and written performance advice, and produces a downloadable PNG or PDF result card. Deep emerald green and warm cream with gold and terracotta accents, with white marble, gold Kintsugi-style cracks, dark mode and confetti. Versions 2.0 and 3.0 add an optional examination name, a next-grade target, a copy-summary button, pie charts, a seven-sided radar overview, and comparison of marks with up to four classmates. Version 3.4 adds saved result history, editing, CSV export, a custom school logo, keyboard accessibility and offline support. Version 3.3 adds tabs for entering marks, result, charts, insights, compare and help, plus animated line and race graphs. Version 5.0 polishes the interface and adds a smooth animated dark and light theme switch. Version 6.0 adds a student login. Version 7.0 opens with a student sign-in and a Home dashboard. Version 8.0 opens on a home screen where visitors choose the Student or Teacher portal, with Firebase sign-in and role checks.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap">
+<style>
+:root{--bg:#f6efde;--card:#fff;--ink:#12261c;--mut:#6b7a63;--pri:#047857;--pri2:#064e3b;--soft:#efe5cc;--line:#e0d3b0;--ok:#16a34a;--bad:#dc2626;--warn:#d97706;--sh:0 8px 30px rgba(4,120,87,.12);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07140f;--card:#0e2119;--ink:#f3ecd8;--mut:#a6b79f;--pri:#5fd3a0;--pri2:#e8c872;--soft:#153126;--line:#27473a;--sh:0 8px 30px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#07140f;--card:#0e2119;--ink:#f3ecd8;--mut:#a6b79f;--pri:#5fd3a0;--pri2:#e8c872;--soft:#153126;--line:#27473a;--sh:0 8px 30px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,#064e3b,#047857);color:#fff;padding:18px 20px}
+.hw{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px}
+.logo{width:48px;height:48px;border-radius:50%;background:#fff;color:#064e3b;display:grid;place-items:center;font:800 14px Playfair Display,serif;flex:none}
+header h1{margin:0;font:800 clamp(18px,4vw,28px) Playfair Display,Georgia,serif;letter-spacing:.06em}
+header p{margin:0;font-size:12px;opacity:.85}
+#tg{margin-left:auto;background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;font:600 13px Inter}
+main{max-width:1100px;margin:auto;padding:20px 16px 60px}
+.vb{background:#fff;color:#064e3b;border-radius:99px;padding:1px 9px;font-weight:700;font-size:11px;margin-left:4px}
+.cv svg{display:block;width:100%;max-width:400px;margin:0 auto;height:auto;animation:up .6s both}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:12px;margin-top:6px}.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.ct{border-collapse:collapse;width:100%;font-size:13px;min-width:320px}.ct th,.ct td{padding:7px 8px;text-align:center;border-bottom:1px solid var(--line)}.ct th:first-child,.ct td:first-child{text-align:left}.ct .top{background:rgba(22,163,74,.16);font-weight:700;color:var(--ok)}.ct .tt td{font-weight:700;border-top:2px solid var(--pri)}
+.cap{font-size:12px;color:var(--mut);text-align:center;margin:6px 0 0}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chips .b{padding:6px 12px;font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--sh);margin-bottom:20px;animation:up .5s both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h2{margin:0 0 14px;font-size:18px;color:var(--pri2)}
+.g{display:grid;gap:14px}.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+label{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-bottom:5px}
+input{width:100%;padding:11px 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter;outline:0;transition:.2s}
+input:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(4,120,87,.18)}
+input.err{border-color:var(--bad)}.em{color:var(--bad);font-size:12px;min-height:16px;margin-top:3px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button.b{border:0;border-radius:12px;padding:12px 20px;font:600 14px Inter;cursor:pointer;background:var(--soft);color:var(--pri2);transition:.2s}
+button.b:hover{transform:translateY(-2px)}button.p{background:linear-gradient(120deg,#064e3b,#047857);color:#fff}
+.note{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--pri2);font-weight:600;margin-bottom:16px}
+#res{display:none}
+.hero{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.ring{position:relative;width:160px;height:160px;flex:none}.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 30px Inter;color:var(--pri2)}.ring small{display:block;font:500 11px Inter;color:var(--mut)}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;flex:1;min-width:240px}
+.st{background:var(--soft);border-radius:12px;padding:10px 14px}.st span{font-size:12px;color:var(--mut)}.st div{font-weight:700;font-size:18px}
+.bar{margin:10px 0}.bar .t{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.bar .tr{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:4px}.bar .f{height:100%;width:0;border-radius:99px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.rk{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:var(--soft);margin-bottom:8px;font-size:14px}
+.rk i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}.rk span{margin-left:auto;font-weight:700}
+.an p{margin:0 0 10px}.an h3{margin:14px 0 6px;font-size:15px;color:var(--pri)}.an ul{margin:0;padding-left:20px}
+.chart{overflow-x:auto}.chart svg{min-width:420px;width:100%;height:auto}
+#prev{width:100%;border-radius:10px;border:1px solid var(--line);margin-top:14px}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:50}
+.ft{text-align:center;color:var(--mut);font-size:12px;padding:10px}
+/* ===== v3.1 visual refresh ===== */
+body{-webkit-font-smoothing:antialiased;background-image:radial-gradient(900px 420px at 8% -6%,rgba(4,120,87,.2),transparent 60%),radial-gradient(760px 400px at 100% 0,rgba(201,151,28,.18),transparent 60%),radial-gradient(600px 400px at 50% 100%,rgba(194,98,61,.1),transparent 60%);background-attachment:fixed}
+header{position:relative;overflow:hidden;background:linear-gradient(115deg,#022c22,#047857 62%,#c9971c);box-shadow:0 10px 30px -10px rgba(6,78,59,.55);padding:16px 20px}
+header::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.25),transparent 65%)}
+header::before{content:"";position:absolute;left:38%;bottom:-120px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 65%)}
+.hw{position:relative;z-index:1}
+.logo{box-shadow:0 0 0 4px rgba(255,255,255,.28),0 8px 18px rgba(0,0,0,.25)}
+header h1{text-shadow:0 2px 10px rgba(0,0,0,.25)}
+#tg{backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);transition:.2s}#tg:hover{background:rgba(255,255,255,.3)}
+.vb{background:linear-gradient(120deg,#fde68a,#fbbf24);color:#451a03}
+.hero-b{max-width:1100px;margin:26px auto 0;padding:0 16px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.hero-b h2{margin:0;font:800 clamp(24px,5vw,36px) Playfair Display,Georgia,serif;color:var(--ink);line-height:1.15}
+.hero-b p{margin:8px 0 0;color:var(--mut);font-size:14px;max-width:520px}
+.chips2{display:flex;gap:8px;flex-wrap:wrap}.chips2 span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:12.5px;font-weight:600;box-shadow:0 6px 16px -8px rgba(4,120,87,.4)}
+main{padding-top:18px}
+.card{position:relative;overflow:hidden;border-radius:22px;padding:24px;box-shadow:0 18px 44px -18px rgba(4,120,87,.28);transition:box-shadow .3s}
+.card:hover{box-shadow:0 24px 54px -16px rgba(4,120,87,.38)}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#047857,#c9971c,#c2623d)}
+.card h2{display:flex;align-items:center;gap:10px;font:700 18px Inter,sans-serif;color:var(--ink);letter-spacing:-.01em}
+.card h2::before{content:"";width:6px;height:22px;border-radius:4px;background:linear-gradient(#047857,#c9971c);flex:none}
+label{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+input{background:var(--card);border-radius:14px;padding:13px 15px;box-shadow:0 1px 2px rgba(6,78,59,.06)}
+input:focus{box-shadow:0 0 0 4px rgba(4,120,87,.18)}
+#mk>div,#cm>div{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.note{background:linear-gradient(120deg,rgba(4,120,87,.12),rgba(201,151,28,.12));border:1px dashed rgba(4,120,87,.4);border-radius:14px}
+button.b{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:13px 22px;box-shadow:0 4px 12px -6px rgba(6,78,59,.25)}
+button.b:hover{transform:translateY(-2px);box-shadow:0 10px 20px -8px rgba(6,78,59,.35)}
+button.p{border:0;color:#fff;background:linear-gradient(120deg,#022c22,#047857 55%,#c9971c);box-shadow:0 12px 26px -10px rgba(4,120,87,.8)}
+button.p:hover{filter:brightness(1.1)}
+#go{font-size:16px;padding:14px 32px}
+.ring{filter:drop-shadow(0 10px 18px rgba(4,120,87,.25))}.ring b{font-size:32px}
+.st{background:linear-gradient(135deg,var(--soft),transparent);border:1px solid var(--line);border-radius:14px}
+.st span{text-transform:uppercase;letter-spacing:.06em;font-size:10.5px;font-weight:600}
+.pill{font-size:14px;padding:6px 16px;border:1px solid currentColor}
+.bar .tr{height:12px}.bar .t{font-size:13.5px}
+.rk{background:var(--card);border:1px solid var(--line);border-radius:14px;transition:.2s}.rk:hover{transform:translateX(4px)}
+#rank .rk:nth-child(1) i{background:linear-gradient(135deg,#f59e0b,#fde68a);color:#451a03}
+#rank .rk:nth-child(2) i{background:linear-gradient(135deg,#94a3b8,#e2e8f0);color:#1e293b}
+#rank .rk:nth-child(3) i{background:linear-gradient(135deg,#b45309,#f59e0b)}
+.ct th{background:var(--soft);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+.an h3{display:inline-block;background:var(--soft);padding:3px 12px;border-radius:99px;margin-top:18px}
+#prev{border-radius:16px;box-shadow:0 24px 50px -22px rgba(6,78,59,.6)}
+.ft{padding:20px}
+@media(max-width:560px){.card{padding:18px;border-radius:18px}.hero-b{margin-top:20px}header h1{letter-spacing:.03em}}
+/* ===== v3.2 emerald, cream & gold ===== */
+:root{--card:#fffaf0}
+::selection{background:#d4a017;color:#2b2000}
+body{animation:fi .7s ease both}@keyframes fi{from{opacity:0}}
+header{background:linear-gradient(115deg,#022c22,#064e3b 55%,#047857);border-bottom:3px solid #d4a017}
+header::after{animation:fl 10s ease-in-out infinite alternate;background:radial-gradient(circle,rgba(212,160,23,.35),transparent 65%)}
+header::before{background:radial-gradient(circle,rgba(255,250,240,.12),transparent 65%)}
+@keyframes fl{to{transform:translate(-50px,34px) scale(1.18)}}
+#sp{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,#d4a017,#c2623d);transition:width .12s}
+.card{animation:none}
+.card.rv{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1),box-shadow .3s,background-color .45s,border-color .45s}
+.card.rv.in{opacity:1;transform:none}
+.card::before{background:linear-gradient(90deg,#064e3b,#047857,#d4a017)}
+.card h2::before{background:linear-gradient(#047857,#d4a017)}
+.hero-b h2{display:inline;background-image:linear-gradient(transparent 80%,rgba(212,160,23,.5) 80%);background-repeat:no-repeat;background-size:0 100%;animation:ul 1.2s .5s ease forwards}
+@keyframes ul{to{background-size:100% 100%}}
+.chips2 span{transition:.25s}.chips2 span:hover{transform:translateY(-3px);border-color:#d4a017}
+.note{border:1px dashed rgba(212,160,23,.7)}
+button.b{position:relative;overflow:hidden}
+button.b:hover{border-color:#c2623d;color:#c2623d}button.b:active,button.p:active{transform:scale(.97)}
+button.p{background:linear-gradient(110deg,#064e3b 0%,#047857 42%,#d4a017 50%,#047857 58%,#064e3b 100%);background-size:260% 100%;animation:shine 5s linear infinite;color:#fff}
+button.p:hover{color:#fff}
+@keyframes shine{to{background-position:-260% 0}}
+.rp{position:absolute;border-radius:50%;background:rgba(212,160,23,.4);transform:scale(0);animation:rip .65s ease-out;pointer-events:none}
+@keyframes rip{to{transform:scale(2.4);opacity:0}}
+#mk>div,#cm>div{transition:.25s}
+#mk>div:focus-within,#cm>div:focus-within{border-color:var(--pri);transform:translateY(-3px);box-shadow:0 12px 24px -14px rgba(4,120,87,.65)}
+input:focus{border-color:var(--pri);box-shadow:0 0 0 4px rgba(212,160,23,.3)}
+.vb{background:linear-gradient(120deg,#f6d77a,#d4a017);color:#3b2a05}
+.seal{display:inline-flex;align-items:center;padding:8px 18px;border-radius:999px;font-weight:800;font-size:14px;letter-spacing:.04em;color:#3b2a05;background:linear-gradient(135deg,#f6d77a,#d4a017 55%,#b8860b);box-shadow:0 8px 20px -8px rgba(184,134,11,.9),inset 0 1px 0 rgba(255,255,255,.6);animation:pop .8s cubic-bezier(.34,1.56,.64,1) .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-14deg)}to{opacity:1;transform:none}}
+#rank .rk{animation:sl .55s cubic-bezier(.22,1,.36,1) backwards}
+#rank .rk:nth-child(2){animation-delay:.07s}#rank .rk:nth-child(3){animation-delay:.14s}#rank .rk:nth-child(4){animation-delay:.21s}#rank .rk:nth-child(5){animation-delay:.28s}#rank .rk:nth-child(6){animation-delay:.35s}#rank .rk:nth-child(7){animation-delay:.42s}
+@keyframes sl{from{opacity:0;transform:translateX(-16px)}}
+#rank .rk:nth-child(1) i{background:linear-gradient(135deg,#d4a017,#f6d77a);color:#3b2a05}
+.ring{filter:drop-shadow(0 10px 18px rgba(4,120,87,.3))}
+#prev{box-shadow:0 24px 50px -22px rgba(6,78,59,.65)}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}.card.rv{opacity:1;transform:none}}
+/* ===== v3.3 tabs & animated graphs ===== */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 32px -18px rgba(6,78,59,.5);margin-bottom:20px;scrollbar-width:none;position:sticky;top:8px;z-index:30}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;border:0;background:transparent;color:var(--mut);font:600 13.5px Inter,sans-serif;padding:11px 16px;border-radius:13px;cursor:pointer;white-space:nowrap;transition:.25s}
+.tab:hover{color:var(--ink);background:var(--soft)}
+.tab.on{background:linear-gradient(120deg,#064e3b,#047857);color:#fff;box-shadow:0 8px 18px -8px rgba(4,120,87,.85)}
+.tab.lk{opacity:.55}.tab.lk::after{content:"";display:none}
+.tp{display:none}.tp.on{display:block;animation:tpin .5s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes tpin{from{opacity:0;transform:translateY(12px)}}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:#064e3b;color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.35s;z-index:70;border:1px solid #d4a017}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.lc svg{width:100%;height:auto;display:block}
+.lc-line{stroke-dasharray:1;stroke-dashoffset:1}
+.go .lc-line{stroke-dashoffset:0;transition:stroke-dashoffset 2.4s cubic-bezier(.45,.05,.25,1)}
+.lc-area{opacity:0}.go .lc-area{opacity:1;transition:opacity 1.4s 1.3s}
+.lc-pt{transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.go .lc-pt{transform:scale(1);transition:transform .55s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i)*.33s)}
+.lc-v{opacity:0}.go .lc-v{opacity:1;transition:opacity .4s;transition-delay:calc(var(--i)*.33s + .25s)}
+.rr{display:grid;grid-template-columns:minmax(90px,130px) 1fr 44px;gap:10px;align-items:center;margin:9px 0;font-size:13px;font-weight:600}
+.rt2{height:14px;background:var(--soft);border-radius:99px;overflow:hidden}
+.rf2{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c),var(--c2))}
+.go .rf2{width:var(--w);transition:width 1.5s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i)*.13s)}
+.rr b{text-align:right;font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px;background:var(--soft);transition:.25s}
+details[open]{background:var(--card);box-shadow:0 10px 24px -16px rgba(6,78,59,.5)}
+summary{cursor:pointer;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";float:right;color:#d4a017;font-weight:800}details[open] summary::after{content:"－"}
+details p{margin:10px 0 0;color:var(--mut);font-size:14px}
+.hl{margin:0;padding-left:20px}.hl li{margin:8px 0}
+@media(max-width:560px){.tab{padding:10px 13px;font-size:13px}.rr{grid-template-columns:84px 1fr 40px}}
+/* ===== v3.4 ===== */
+.skip{position:absolute;left:-999px;top:8px;background:#064e3b;color:#fff;padding:10px 16px;border-radius:10px;z-index:100;font-weight:600}.skip:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #d4a017;outline-offset:2px;border-radius:8px}
+.tp:focus,main:focus{outline:none}
+button,.tab,input,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input{font-size:16px}input[type=file]{padding:10px;font-size:14px}
+.chart{-webkit-overflow-scrolling:touch}
+.hi{display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--soft);margin-bottom:10px;transition:.25s}
+.hi:hover,.hi:focus-within{border-color:#d4a017;box-shadow:0 12px 24px -16px rgba(6,78,59,.5)}
+.hb b{display:block;font-size:15px}.hb span,.hs span{font-size:12px;color:var(--mut)}
+.hs{text-align:right}.hs b{display:block;font-size:18px;color:var(--pri2)}
+.ha{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.ha .b{padding:9px 14px;font-size:12.5px;min-height:40px}
+.gp{display:inline-block;padding:1px 9px;border-radius:99px;font-weight:700;font-size:12px;font-style:normal;background:rgba(212,160,23,.28);color:var(--ink)}
+.lp{width:84px;height:84px;border-radius:50%;border:3px solid #d4a017;overflow:hidden;display:grid;place-items:center;background:var(--soft);font:800 20px Playfair Display,Georgia,serif;color:var(--pri2);flex:none}
+.lp img,.logo img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.mdl{position:fixed;inset:0;background:rgba(2,44,34,.6);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:90;padding:16px}.mdl[hidden]{display:none}
+.mb{background:var(--card);border-radius:20px;padding:24px;max-width:420px;width:100%;border-top:4px solid #d4a017;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);animation:mi .3s cubic-bezier(.22,1,.36,1)}
+.mb h3{margin:0 0 8px;font-size:18px}.mb p{margin:0 0 6px;color:var(--mut);font-size:14px}
+@keyframes mi{from{opacity:0;transform:scale(.94) translateY(10px)}}
+/* v3.4 Android fixes */
+.ring b,#cf,.mdl{top:0;left:0;right:0;bottom:0}
+.chart svg{min-width:0}.chart svg text{font-size:13px}
+.cv svg text{font-size:12px}.lc svg{max-width:560px;margin:0 auto}.lc svg text{font-size:12px}.lc .lc-v{font-size:13px;font-weight:700}
+html{-webkit-text-size-adjust:100%}button,.tab,summary{touch-action:manipulation}
+/* ===== v5.0 polish & smooth theme ===== */
+html{scrollbar-width:thin;scrollbar-color:#047857 transparent}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#047857;border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}
+html.tx *,html.tx *::before,html.tx *::after{transition:background-color .55s ease,color .55s ease,border-color .55s ease,fill .55s ease,stroke .55s ease,box-shadow .55s ease!important}
+body{background-image:radial-gradient(900px 420px at 8% -6%,rgba(4,120,87,.18),transparent 60%),radial-gradient(760px 400px at 100% 0,rgba(201,151,28,.16),transparent 60%),radial-gradient(rgba(6,78,59,.07) 1px,transparent 1.5px);background-size:auto,auto,22px 22px}
+@media(max-width:767px){body{background-attachment:scroll}}
+header{padding:14px 20px}
+header h1{font-size:clamp(16px,4.4vw,26px);letter-spacing:.05em;line-height:1.15}
+header p{margin-top:3px}
+#tg{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font-weight:700}
+#ti{display:inline-block;font-size:17px;line-height:1}#ti.spin{animation:tspin .5s cubic-bezier(.34,1.3,.64,1)}
+@keyframes tspin{from{transform:rotate(-200deg) scale(.3);opacity:0}}
+@media(max-width:560px){#tg{width:44px;padding:0;justify-content:center;border-radius:50%}#tg .tl{display:none}.hw{gap:12px}.logo{width:44px;height:44px}}
+.hero-b h2{letter-spacing:-.01em}
+.tabs{padding:5px;gap:4px}
+.tab{letter-spacing:.01em;font-weight:600}
+.card{border-radius:24px;background:linear-gradient(180deg,var(--card),var(--card))}
+:root[data-theme="dark"] .card,:root:not([data-theme="light"]) .card{}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .card{background:linear-gradient(180deg,#112a20,#0e2119)}}
+:root[data-theme="dark"] .card{background:linear-gradient(180deg,#112a20,#0e2119)}
+.card h2{letter-spacing:-.015em}
+label{font-weight:700}
+input{transition:border-color .2s,box-shadow .2s,background-color .4s}
+input::placeholder{color:var(--mut);opacity:.55}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.st{min-width:0}.st span{display:block;line-height:1.25;overflow-wrap:anywhere}.st div{overflow-wrap:anywhere;line-height:1.25;margin-top:2px}
+.ring b small{letter-spacing:.08em;text-transform:uppercase;font-size:10px}
+button.b:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.ft{margin-top:10px;border-top:1px solid var(--line);font-size:12px}
+.ft::before{content:"";display:block;width:56px;height:3px;border-radius:3px;margin:0 auto 12px;background:linear-gradient(90deg,#064e3b,#d4a017)}
+/* ===== v6.0 student login & teachers ===== */
+.uc{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 6px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.16);color:#fff;font:700 13px Inter,sans-serif;cursor:pointer;max-width:170px;margin-left:auto;margin-right:8px}
+.uc .ua{width:32px;height:32px;border-radius:50%;background:#f6d77a;color:#3b2a05;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.uc .un{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:560px){.uc{padding:0 6px}.uc .un{display:none}}
+.seg{display:inline-flex;gap:4px;padding:4px;background:var(--soft);border-radius:14px;margin-bottom:16px}
+.seg .b{box-shadow:none;border:0;background:transparent;min-height:40px}.seg .b.on{background:linear-gradient(120deg,#064e3b,#047857);color:#fff}
+.av{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#064e3b,#047857);color:#fff;display:grid;place-items:center;font:800 24px Inter,sans-serif;flex:none;box-shadow:0 10px 22px -10px rgba(4,120,87,.8)}
+.prof{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.soon{background:linear-gradient(120deg,#f6d77a,#d4a017);color:#3b2a05;font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;margin-left:6px;letter-spacing:.04em;vertical-align:middle}
+.cs{text-align:center;padding:26px 8px 8px}.cs .big{font:800 clamp(28px,6vw,42px) 'Playfair Display',Georgia,serif;color:var(--pri2);margin:6px 0 12px}
+.pg{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;max-width:360px;margin:18px auto}
+.pg i{display:block;height:100%;width:62%;border-radius:99px;background:linear-gradient(90deg,#047857,#d4a017,#047857);background-size:200% 100%;animation:pgs 2.6s linear infinite}@keyframes pgs{to{background-position:-200% 0}}
+.fl{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.fl li{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;display:flex;gap:10px;align-items:center}
+/* ===== v7.0 entry gate & home ===== */
+.hero-b{display:none}
+body.gated{overflow:hidden}
+.gate{position:fixed;top:0;left:0;right:0;bottom:0;z-index:150;overflow:auto;display:flex;color:#fff;background:radial-gradient(700px 420px at 15% 0,rgba(212,160,23,.28),transparent 60%),radial-gradient(600px 400px at 100% 100%,rgba(16,185,129,.32),transparent 60%),linear-gradient(135deg,#022c22,#064e3b 55%,#047857)}
+.gate::before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/22px 22px;pointer-events:none}
+.gate-in{position:relative;margin:auto;width:100%;max-width:1040px;padding:max(28px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+@media(max-width:860px){.gate-in{grid-template-columns:1fr;gap:24px;padding-top:64px}}
+.g-hero .logo{width:76px;height:76px;font-size:22px;box-shadow:0 0 0 5px rgba(255,255,255,.22),0 14px 30px rgba(0,0,0,.35)}
+.g-kick{margin-top:22px;font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.3em;color:#f6d77a}
+.g-hero h1{font:800 clamp(32px,6.5vw,54px) 'Playfair Display',Georgia,serif;line-height:1.08;margin:10px 0 14px;letter-spacing:0}
+.g-hero p{margin:0;max-width:460px;color:#cfe9dc;font-size:16px}
+.g-feat{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;font-size:14.5px;color:#e8f6ee}.g-feat li{display:flex;gap:10px;align-items:center}
+.g-theme{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.g-ft{grid-column:1/-1;text-align:center;font-size:12px;color:#a7d9c2}
+.gate .card{margin:0;color:var(--ink)}
+@media(max-width:520px){.g-feat{display:none}}
+input[readonly]{background:var(--soft);color:var(--mut);cursor:not-allowed}
+.hm-row{display:flex;gap:16px;align-items:center}
+.hm-hi{font:800 clamp(22px,5vw,30px) Inter,sans-serif;letter-spacing:-.02em}
+#hm_stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:20px}
+.hl-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.hl-big{font:800 38px Inter,sans-serif;color:var(--pri2);letter-spacing:-1px}.hl-big small{font-size:16px;font-weight:600;color:var(--mut);letter-spacing:0}
+.mb{display:grid;grid-template-columns:44px 1fr 38px;gap:10px;align-items:center;font-size:12.5px;margin:7px 0;font-weight:600}
+.mb .tr{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.mb .tr i{display:block;height:100%;border-radius:99px}.mb b{text-align:right}
+.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.qa button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;font:inherit;transition:.25s;min-height:96px}
+.qa button span{font-size:22px}.qa button b{font-size:14.5px;margin-top:4px}.qa button small{font-size:12px;color:var(--mut)}
+.qa button:hover{transform:translateY(-3px);border-color:#d4a017;box-shadow:0 14px 26px -16px rgba(6,78,59,.6)}
+/* hidden always wins */
+[hidden]{display:none!important}
+/* ===== v8.0 portals ===== */
+.ch-in{grid-template-columns:1fr!important;max-width:880px;text-align:center;gap:28px}
+.ch-head{display:flex;flex-direction:column;align-items:center}
+.ch-head .logo{width:76px;height:76px;font-size:22px;box-shadow:0 0 0 5px rgba(255,255,255,.22),0 14px 30px rgba(0,0,0,.35)}
+.ch-head h1{font:800 clamp(32px,6.5vw,52px) 'Playfair Display',Georgia,serif;line-height:1.08;margin:10px 0 12px;color:#fff}
+.ch-head p{color:#cfe9dc;margin:0;font-size:17px}
+.ch-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:700px){.ch-cards{grid-template-columns:1fr}}
+.rc{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;padding:26px;border-radius:24px;border:1px solid rgba(255,255,255,.22);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 24px 50px -22px rgba(0,0,0,.6);transition:transform .25s,box-shadow .25s,border-color .25s;font:inherit;min-height:210px}
+.rc:hover{transform:translateY(-5px);border-color:#d4a017;box-shadow:0 30px 60px -22px rgba(0,0,0,.7)}
+.rc-e{font-size:38px;width:68px;height:68px;border-radius:20px;display:grid;place-items:center;background:var(--soft)}
+.rc-t .rc-e{background:linear-gradient(135deg,#f6d77a,#d4a017)}
+.rc b{font:800 22px Inter,sans-serif}.rc small{color:var(--mut);font-size:14px;line-height:1.5}
+.rc-go{margin-top:auto;font-weight:700;color:var(--pri);font-size:14px}
+.g-back{position:absolute;top:max(14px,env(safe-area-inset-top));left:16px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font:700 13px Inter,sans-serif;cursor:pointer;z-index:2}
+.g-back:hover{background:rgba(255,255,255,.26)}
+.ts-in{grid-template-columns:1fr!important;max-width:760px}
+.ts-card{text-align:center;color:var(--ink);padding:34px 26px}
+.ts-card .logo{margin:0 auto;width:64px;height:64px}
+.ts-card h1{font:800 clamp(36px,8vw,58px) 'Playfair Display',Georgia,serif;margin:8px 0 10px;color:var(--pri2)}
+.ts-p{max-width:520px;margin:0 auto;color:var(--mut)}.ts-who{margin:18px 0 12px;font-size:14px;color:var(--mut)}
+.gate .em{min-height:18px}
+/* ===== White marble + gold Kintsugi redesign ===== */
+:root{--bg:#f8f8f6;--card:rgba(255,255,255,.94);--ink:#282722;--mut:#77736a;--pri:#9a7628;--pri2:#6e531b;--soft:#f1eee6;--line:#d9c99e;--ok:#21845b;--bad:#b83c38;--warn:#ad741c;--sh:0 12px 34px rgba(91,72,31,.11);color-scheme:light}
+:root:not([data-theme="dark"]){color-scheme:light}
+body{background-color:#f8f8f6;background-image:linear-gradient(118deg,transparent 0 24%,rgba(205,195,178,.12) 24.2%,transparent 24.8% 61%,rgba(225,218,204,.22) 61.2%,transparent 61.8%),linear-gradient(32deg,transparent 0 39%,rgba(190,182,167,.13) 39.2%,transparent 39.8% 78%,rgba(218,209,194,.16) 78.2%,transparent 78.8%),radial-gradient(ellipse at 20% 18%,#fff 0,transparent 58%),radial-gradient(ellipse at 82% 75%,#eeece6 0,transparent 55%);background-attachment:fixed;color:var(--ink)}
+header{background:linear-gradient(115deg,#fffdf8,#f4f0e7 58%,#e6d6ad);color:#302a1d;border-bottom:1px solid #c8a85b;box-shadow:0 8px 26px rgba(104,81,33,.12)}
+header::after{background:radial-gradient(circle,rgba(194,151,52,.22),transparent 65%)}header::before{background:radial-gradient(circle,rgba(185,163,116,.15),transparent 65%)}
+header h1{text-shadow:none;color:#3a3020}header p{color:#74674d;opacity:1}
+.logo{background:linear-gradient(145deg,#fff,#f2ead8);color:#8c6923;border:1px solid #d4b76d;box-shadow:0 0 0 4px rgba(196,160,75,.14),0 8px 18px rgba(92,70,30,.12)}
+#tg{background:rgba(166,127,40,.12);border-color:#c8ad69;color:#70551d}
+.vb{background:linear-gradient(120deg,#f8e8ae,#c9a34c);color:#4e3a10}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(250,248,242,.94));border-color:#d7c69a;box-shadow:0 18px 44px -18px rgba(116,91,38,.23)}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.38;background:linear-gradient(132deg,transparent 0 18%,rgba(190,157,83,.22) 18.12%,rgba(255,255,255,.8) 18.3%,transparent 18.65% 67%,rgba(190,157,83,.17) 67.15%,rgba(255,255,255,.7) 67.3%,transparent 67.65%);}
+.card>*{position:relative;z-index:1}
+h2,.an h3{color:#8b6b25}
+input{background:rgba(255,255,255,.85);border-color:#d7c69a}input:focus{border-color:#b9933b;box-shadow:0 0 0 3px rgba(190,151,57,.18)}
+button.b{background:linear-gradient(135deg,#f4eddd,#e9dfc7);color:#6e531b;border:1px solid #d8c69a}button.p{background:linear-gradient(120deg,#8a6822,#c4a04c);color:#fff;border:1px solid #b18b3a}
+.note,.st,.rk,.bar .tr{background:#f0ebdf;color:#6e531b}.rk i{background:linear-gradient(135deg,#a6812d,#d2b05e);color:#fff}
+.chips2 span{background:rgba(255,255,255,.88);border-color:#d7c69a;box-shadow:0 6px 16px -8px rgba(116,91,38,.3)}
+.gate{color:#302a1d;background-color:#f8f8f6;background-image:linear-gradient(118deg,transparent 0 23%,rgba(197,171,116,.2) 23.2%,transparent 23.8% 62%,rgba(210,198,176,.24) 62.2%,transparent 62.8%),linear-gradient(32deg,transparent 0 39%,rgba(190,182,167,.15) 39.2%,transparent 39.8% 78%,rgba(218,209,194,.18) 78.2%,transparent 78.8%),radial-gradient(ellipse at 20% 18%,#fff 0,transparent 58%),linear-gradient(145deg,#f8f7f3,#ece8df)}
+.gate::before{background:linear-gradient(135deg,transparent 0 16%,rgba(183,140,45,.75) 16.08%,rgba(255,255,255,.95) 16.2%,transparent 16.38% 47%,rgba(183,140,45,.58) 47.1%,rgba(255,255,255,.9) 47.22%,transparent 47.4% 76%,rgba(183,140,45,.55) 76.1%,transparent 76.3%),linear-gradient(42deg,transparent 0 31%,rgba(183,140,45,.55) 31.1%,transparent 31.3% 68%,rgba(183,140,45,.48) 68.1%,transparent 68.3%);opacity:.55}
+.g-hero h1,.ch-head h1{color:#332a1a;text-shadow:none}.g-hero p,.ch-head p{color:#71664f}.g-kick{color:#a17b2c!important}
+.g-theme,.g-back{background:rgba(255,255,255,.78);border-color:#cbb475;color:#71551d;backdrop-filter:blur(8px)}.g-theme:hover,.g-back:hover{background:#f0e5c9}
+.g-hero .logo,.ch-head .logo{box-shadow:0 0 0 5px rgba(190,151,57,.15),0 14px 30px rgba(92,70,30,.12)}
+.rc{border-color:#d7c69a;box-shadow:0 24px 50px -22px rgba(104,81,33,.28);background:rgba(255,255,255,.92)}.rc:hover{border-color:#b9933b;box-shadow:0 30px 60px -22px rgba(104,81,33,.32)}.rc-t .rc-e{background:linear-gradient(135deg,#f8e8ae,#c9a34c)}
+.g-card .card{background:rgba(255,255,255,.94)}
+.g-feat li{color:#6f634a}.g-feat li span{color:#a17b2c}
+:root[data-theme="dark"]{--bg:#171612;--card:#24221d;--ink:#f2eee4;--mut:#b9b09e;--pri:#d7b35b;--pri2:#e5c77c;--soft:#302c22;--line:#665536;--sh:0 12px 34px rgba(0,0,0,.38);color-scheme:dark}
+:root[data-theme="dark"] body{background-image:linear-gradient(118deg,transparent 0 24%,rgba(190,157,83,.08) 24.2%,transparent 24.8% 61%,rgba(225,218,204,.05) 61.2%,transparent 61.8%),radial-gradient(ellipse at 20% 18%,#29271f 0,transparent 58%),linear-gradient(145deg,#171612,#201e18)}
+:root[data-theme="dark"] header{background:linear-gradient(115deg,#242119,#3b3220 58%,#6b5328);color:#f6f0e3}
+:root[data-theme="dark"] header h1{color:#f6f0e3}:root[data-theme="dark"] header p{color:#d4c7a6}
+:root[data-theme="dark"] .card{background:linear-gradient(145deg,#24221d,#201e19)}:root[data-theme="dark"] input{background:#201e19}
+:root[data-theme="dark"] .gate{background-color:#171612;background-image:linear-gradient(145deg,#171612,#29251d)}
+:root[data-theme="dark"] .g-hero h1,:root[data-theme="dark"] .ch-head h1{color:#f2eee4}:root[data-theme="dark"] .g-hero p,:root[data-theme="dark"] .ch-head p{color:#c4b89c}
+:root[data-theme="dark"] .rc{background:#24221d;color:#f2eee4}
+</style>
+
+<!-- Anthropic Sans webfont + Lucide icon set -->
+<style>
+@font-face{font-family:"Anthropic Sans";src:url("https://www.anthropic.com/_next/static/media/AnthropicSans_Roman_Web-s.p.1e3n6bt4oqimz.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+:root{--font-ui:"Anthropic Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+body,button,input,select,textarea{font-family:var(--font-ui)!important}
+h1,h2,h3,h4,.logo,.tab,.b,.rc b{font-family:var(--font-ui)!important;letter-spacing:-.015em}
+[data-lucide],.lucide{width:1em;height:1em;stroke-width:1.8;vertical-align:-.12em;flex-shrink:0}
+.rc-e,.g-ti{display:inline-flex;align-items:center;justify-content:center}
+.rc-e .lucide{width:26px;height:26px;color:var(--gold,#b68a3a)}
+.g-ti .lucide{width:18px;height:18px}
+.icon-label{display:inline-flex;align-items:center;gap:.5rem}
+.spot-illustration{width:min(100%,230px);height:auto;display:block;margin:0 auto 12px;filter:drop-shadow(0 10px 12px rgba(153,115,44,.08))}
+</style>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a><div id="live" class="sr" aria-live="polite"></div><canvas id="cf"></canvas><div id="sp"></div><div id="toast" role="status"></div>
+<section class="gate" id="choose" aria-labelledby="ct"><div class="gate-in ch-in">
+<button class="g-theme" id="tg3" type="button" aria-label="Switch between dark and light theme"><span class="g-ti" aria-hidden="true"><i data-lucide="moon"></i></span></button>
+<div class="ch-head"><div class="logo" id="gl2">SM</div><div class="g-kick">WELCOME</div><h1 id="ct">Test Examination Result</h1><p>Choose how you would like to continue.</p></div>
+<div class="ch-cards">
+<svg class="spot-illustration" viewBox="0 0 220 150" role="img" aria-label="Marble result card and golden pen illustration"><defs><linearGradient id="marble" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf7"/><stop offset="1" stop-color="#e8e0cf"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9c875"/><stop offset="1" stop-color="#9c7029"/></linearGradient></defs><path d="M22 121 61 30q5-9 15-4l100 39q9 4 5 13l-31 66q-4 8-14 4L29 136q-11-4-7-15Z" fill="url(#marble)" stroke="#d8c9a6" stroke-width="1.5"/><path d="M35 112 67 42l26 9 19 25-15 28-28 17Z" fill="none" stroke="url(#gold)" stroke-width="2.5"/><path d="m70 40 14 29-13 14 15 23M119 76l-18 14 10 21" fill="none" stroke="url(#gold)" stroke-width="2.5"/><rect x="80" y="35" width="82" height="94" rx="8" fill="#fffdf8" stroke="#c6a45b" stroke-width="1.5" transform="rotate(7 121 82)"/><path d="M97 58h43M95 70h48M93 82h33" stroke="#c6b99c" stroke-width="3" stroke-linecap="round" transform="rotate(7 121 82)"/><circle cx="125" cy="103" r="12" fill="#f3e4bd" stroke="url(#gold)" stroke-width="2"/><path d="m119 103 4 4 8-9" fill="none" stroke="#9c7029" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m166 22 8 17 18 8-18 8-8 18-8-18-18-8 18-8Z" fill="#e7c46c" stroke="#aa8138" stroke-width="1.5"/><path d="M34 25 39 35 49 40 39 45 34 55 29 45 19 40 29 35Z" fill="#e9d8a8"/></svg>
+<button class="rc" id="pick_s" type="button"><span class="rc-e" aria-hidden="true"><i data-lucide="graduation-cap"></i></span><b>I’m a Student</b><small>Sign in to enter your marks, see results, charts and analysis, and download your marksheet.</small><span class="rc-go">Continue as Student <i data-lucide="arrow-right"></i></span></button>
+<button class="rc rc-t" id="pick_t" type="button"><span class="rc-e" aria-hidden="true"><i data-lucide="presentation"></i></span><b>I’m a Teacher</b><small>Sign in to the teacher portal for authorised school staff.</small><span class="rc-go">Continue as Teacher <i data-lucide="arrow-right"></i></span></button>
+</div></div></section>
+<section class="gate" id="tgate" hidden aria-labelledby="tt"><div class="gate-in">
+<button class="g-theme" id="tg4" type="button" aria-label="Switch between dark and light theme"><span class="g-ti" aria-hidden="true"><i data-lucide="moon"></i></span></button>
+<button class="g-back" id="bk_t" type="button"><i data-lucide="arrow-left"></i> Back to Home</button>
+<div class="g-hero"><div class="logo" id="gl3">SM</div><div class="g-kick">TEACHER PORTAL</div><h1 id="tt">Teacher sign-in</h1><p>For authorised school staff only. Teacher accounts are created by your school administrator.</p></div>
+<div class="g-card"><section class="card"><h2><i data-lucide="presentation"></i> Teacher sign-in</h2>
+<div class="g" style="grid-template-columns:1fr"><div><label for="t_em">Email</label><input id="t_em" type="email" autocomplete="username" placeholder="name@school.edu"></div><div><label for="t_pw">Password</label><input id="t_pw" type="password" autocomplete="current-password" placeholder="Your password"></div></div>
+<div class="btns"><button class="b p" id="t_in" type="button">Sign in</button><button class="b" id="t_forgot" type="button">Forgot password?</button></div>
+<div class="em" id="t_e" role="alert"></div><p class="cap" id="t_note" style="text-align:left"></p></section></div></div></section>
+<section class="gate" id="tsoon" hidden aria-labelledby="ts"><div class="gate-in ts-in">
+<button class="g-theme" id="tg5" type="button" aria-label="Switch between dark and light theme"><span class="g-ti" aria-hidden="true"><i data-lucide="moon"></i></span></button>
+<div class="card ts-card"><div class="logo" id="gl4">SM</div><div class="g-kick" style="color:var(--pri);margin-top:14px">TEACHER PORTAL</div><h1 id="ts">Coming Soon</h1><span class="soon" style="font-size:13px;padding:5px 14px">In development</span>
+<p class="ts-p" style="margin-top:16px">We’re building a professional workspace for teachers. Check back soon.</p><div class="pg" aria-hidden="true"><i></i></div>
+<ul class="fl"><li><span aria-hidden="true"><i data-lucide="download"></i></span><span>Bulk entry of marks for a class</span></li><li><span aria-hidden="true"><i data-lucide="chart-no-axes-column-increasing"></i></span><span>Class-wise analytics and rankings</span></li><li><span aria-hidden="true"><i data-lucide="printer"></i></span><span>Print result cards in one go</span></li><li><span aria-hidden="true"><i data-lucide="megaphone"></i></span><span>Notices and updates for students</span></li></ul>
+<div class="ts-who">Signed in as <b id="t_who"></b></div>
+<div class="btns" style="justify-content:center"><button class="b p" id="t_back" type="button"><i data-lucide="arrow-left"></i> Back to Home</button><button class="b" id="t_out" type="button">Log out</button></div>
+<p class="cap">Back to Home signs you out of the Teacher portal.</p></div></div></section>
+<section class="gate" id="gate" hidden aria-labelledby="gt"><div class="gate-in">
+<button class="g-theme" id="tg2" type="button" aria-label="Switch between dark and light theme"><span id="ti2" class="g-ti" aria-hidden="true"><i data-lucide="moon"></i></span></button>
+<button class="g-back" id="bk_s" type="button"><i data-lucide="arrow-left"></i> Back to Home</button>
+<div class="g-hero"><div class="logo" id="gl">SM</div><div class="g-kick">STUDENT PORTAL</div><h1 id="gt">Test Examination Result</h1><p>Sign in to enter your marks, track every result and download a professional report card.</p>
+<ul class="g-feat"><li><span aria-hidden="true"><i data-lucide="zap"></i></span>Instant marksheet, grade and percentage</li><li><span aria-hidden="true"><i data-lucide="chart-no-axes-column-increasing"></i></span>Animated charts, rankings and insights</li><li><span aria-hidden="true"><i data-lucide="history"></i></span>Your history, saved on this device</li><li><span aria-hidden="true"><i data-lucide="file-text"></i></span>Detailed PNG and PDF report card</li></ul></div>
+<div class="g-card"><section class="card" id="slc"><h2><i data-lucide="user-round"></i> Student sign-in</h2>
+<div class="seg" role="group" aria-label="Choose sign in or create account"><button class="b on" id="sg1" type="button">Sign in</button><button class="b" id="sg2" type="button">Create account</button></div>
+<div id="fin"><div class="g g3"><div><label for="st_roll">Roll number</label><input id="st_roll" autocomplete="off" placeholder="e.g. 12"></div><div><label for="st_sec">Section</label><input id="st_sec" autocomplete="off" placeholder="e.g. A"></div><div><label for="st_pin">PIN</label><input id="st_pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="4–6 digits"></div></div>
+<div class="btns"><button class="b p" id="st_in" type="button">Sign in</button><button class="b" id="st_forgot" type="button">Forgot PIN?</button></div></div>
+<div id="fup" hidden><div class="g g3"><div><label for="st_name">Full name</label><input id="st_name" autocomplete="off" maxlength="40" placeholder="e.g. Arunavo Das"></div><div><label for="st_roll2">Roll number</label><input id="st_roll2" autocomplete="off" placeholder="e.g. 12"></div><div><label for="st_sec2">Section</label><input id="st_sec2" autocomplete="off" placeholder="e.g. A"></div><div><label for="st_pin2">Choose a PIN</label><input id="st_pin2" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="4–6 digits"></div><div><label for="st_pin3">Confirm PIN</label><input id="st_pin3" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Repeat PIN"></div></div>
+<div class="btns"><button class="b p" id="st_up" type="button">Create account</button></div></div>
+<div id="fbs" hidden>
+<div id="fb_in"><div class="g g3"><div><label for="fb_em">Email</label><input id="fb_em" type="email" autocomplete="username" placeholder="you@example.com"></div><div><label for="fb_pw">Password</label><input id="fb_pw" type="password" autocomplete="current-password" placeholder="Your password"></div></div>
+<div class="btns"><button class="b p" id="fb_signin" type="button">Sign in</button><button class="b" id="fb_forgot" type="button">Forgot password?</button></div></div>
+<div id="fb_up" hidden><div class="g g3"><div><label for="fb_name">Full name</label><input id="fb_name" autocomplete="name" maxlength="40" placeholder="e.g. Arunavo Das"></div><div><label for="fb_roll">Roll number</label><input id="fb_roll" autocomplete="off" placeholder="e.g. 12"></div><div><label for="fb_sec">Section</label><input id="fb_sec" autocomplete="off" placeholder="e.g. A"></div><div><label for="fb_em2">Email</label><input id="fb_em2" type="email" autocomplete="email" placeholder="you@example.com"></div><div><label for="fb_pw2">Password</label><input id="fb_pw2" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div><div><label for="fb_pw3">Confirm password</label><input id="fb_pw3" type="password" autocomplete="new-password" placeholder="Repeat password"></div></div>
+<div class="btns"><button class="b p" id="fb_signup" type="button">Create student account</button></div></div></div>
+<div class="em" id="st_e" role="alert"></div>
+<p class="cap" id="st_note" style="text-align:left"></p>
+</section></div>
+<div class="g-ft">© 2026 Swastik · Test Examination Result™ · By Swastik</div></div></section>
+<header><div class="hw"><div class="logo" id="hl">SM</div><div><h1>TEST EXAMINATION RESULT</h1><p>Instant marksheet, analysis and result card <span class="vb">v8.0</span></p></div><button class="uc" id="uc" hidden type="button" aria-label="Open student profile"></button><button id="tg" aria-label="Switch between dark and light theme" aria-pressed="false"><span id="ti" aria-hidden="true"><i data-lucide="moon"></i></span><span class="tl">Theme</span></button></div></header>
+<div class="hero-b"><div><h2>Your results, beautifully analysed</h2><p>Enter marks for 7 subjects and get a polished marksheet, smart charts, rankings and personal advice in seconds.</p></div><div class="chips2"><span><i data-lucide="chart-no-axes-column-increasing"></i> Charts</span><span><i data-lucide="medal"></i> Ranking</span><span><i data-lucide="brain-circuit"></i> Insights</span><span><i data-lucide="image"></i> PNG &amp; PDF</span></div></div>
+<main id="main" tabindex="-1">
+<nav class="tabs" id="tabs" role="tablist" aria-label="Sections">
+<button class="tab on" data-t="home" role="tab"><i data-lucide="house"></i> Home</button>
+<button class="tab" data-t="in" role="tab"><i data-lucide="pencil"></i> Enter marks</button>
+<button class="tab" data-t="res" role="tab"><i data-lucide="file-text"></i> Result</button>
+<button class="tab" data-t="ch" role="tab"><i data-lucide="chart-no-axes-column-increasing"></i> Charts</button>
+<button class="tab" data-t="ins" role="tab"><i data-lucide="lightbulb"></i> Insights</button>
+<button class="tab" data-t="cmp" role="tab"><i data-lucide="users"></i> Compare</button>
+<button class="tab" data-t="hist" role="tab"><i data-lucide="history"></i> History</button>
+<button class="tab" data-t="stu" role="tab"><i data-lucide="user-round"></i> Profile</button>
+<button class="tab" data-t="set" role="tab"><i data-lucide="settings"></i> Settings</button>
+<button class="tab" data-t="help" role="tab"><i data-lucide="circle-help"></i> Help &amp; About</button></nav>
+<div class="tp on" data-t="home">
+<section class="card"><div class="hm-row"><div class="av" id="hm_av" aria-hidden="true"></div><div><div class="hm-hi" id="hm_hi"></div><div class="cap" style="text-align:left;margin:4px 0 0" id="hm_meta"></div></div></div>
+<div class="btns"><button class="b p" id="hm_new" type="button"><i data-lucide="pencil"></i> Enter new marks</button><button class="b" id="hm_last" type="button"><i data-lucide="file-text"></i> Open latest result</button></div></section>
+<div id="hm_stats"></div>
+<div class="g g2"><section class="card"><h2><i data-lucide="star"></i> Latest result</h2><div id="hm_latest"></div></section><section class="card"><h2><i data-lucide="trending-up"></i> Progress</h2><div class="cv" id="hm_trend"></div></section></div>
+<section class="card"><h2><i data-lucide="rocket"></i> Quick actions</h2><div class="qa" id="hm_qa">
+<button type="button" data-go="in"><span aria-hidden="true"><i data-lucide="pencil"></i></span><b>Enter marks</b><small>Add a new result</small></button>
+<button type="button" data-go="res"><span aria-hidden="true"><i data-lucide="file-text"></i></span><b>Latest result</b><small>Scorecard and PDF</small></button>
+<button type="button" data-go="ch"><span aria-hidden="true"><i data-lucide="chart-no-axes-column-increasing"></i></span><b>Charts</b><small>Animated graphs</small></button>
+<button type="button" data-go="ins"><span aria-hidden="true"><i data-lucide="lightbulb"></i></span><b>Insights</b><small>Advice and targets</small></button>
+<button type="button" data-go="cmp"><span aria-hidden="true"><i data-lucide="users"></i></span><b>Compare</b><small>With classmates</small></button>
+<button type="button" data-go="hist"><span aria-hidden="true"><i data-lucide="history"></i></span><b>History</b><small>All saved results</small></button>
+<button type="button" data-go="set"><span aria-hidden="true"><i data-lucide="settings"></i></span><b>Settings</b><small>School name and logo</small></button>
+<button type="button" data-go="help"><span aria-hidden="true"><i data-lucide="circle-help"></i></span><b>Help</b><small>Guide and terms</small></button></div></section>
+
+</div>
+
+<div class="tp" data-t="in">
+<section class="card" id="fm">
+<div class="note" id="eb" hidden></div>
+<h2>Student details &amp; marks</h2>
+<div class="note" id="idn" hidden></div>
+<div class="note">Total Marks: 700 (630 Written + 70 Internal) · Each subject carries 90 marks</div>
+<div class="g g3">
+<div><label for="nm">Student name</label><input id="nm" placeholder="e.g. Arunavo Das" autocomplete="off"><div class="em" id="e_nm"></div></div>
+<div><label for="rl">Roll number</label><input id="rl" placeholder="e.g. 12" autocomplete="off"><div class="em" id="e_rl"></div></div>
+<div><label for="sc">Section</label><input id="sc" placeholder="e.g. A" autocomplete="off"><div class="em" id="e_sc"></div></div>
+<div><label for="ex">Examination name (optional)</label><input id="ex" placeholder="Test Examination" maxlength="28" autocomplete="off"><div class="em"></div></div>
+</div>
+<h2 style="margin-top:18px">Marks (0–90)</h2>
+<div class="g g3" id="mk"></div>
+<div class="btns"><button class="b p" id="go">Generate Result</button><button class="b" id="sm">Fill sample data</button><button class="b" id="rs0">Reset</button></div>
+</section>
+</div>
+
+<div id="res">
+<div class="tp" data-t="res">
+<section class="card"><h2>Overall performance</h2>
+<div class="hero"><div class="ring"><svg width="160" height="160"><circle cx="80" cy="80" r="68" fill="none" stroke="var(--soft)" stroke-width="14"/><circle id="rc" cx="80" cy="80" r="68" fill="none" stroke="var(--pri)" stroke-width="14" stroke-linecap="round" stroke-dasharray="427.3" stroke-dashoffset="427.3" style="transition:stroke-dashoffset 1.2s ease"/></svg><b><div><span id="pc">0%</span><small>overall</small></div></b></div>
+<div class="stats" id="stt"></div></div>
+<div style="margin-top:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="pill" id="lvl"></span><span class="seal" id="seal"></span></div></section>
+
+<section class="card"><h2>Report card</h2>
+<div class="btns" style="margin-top:0"><button class="b p" id="dp"><i data-lucide="download"></i> Download PNG</button><button class="b p" id="df"><i data-lucide="download"></i> Download PDF (print-ready)</button><button class="b" id="em"><i data-lucide="pencil"></i> Edit marks</button><button class="b" id="cp"><i data-lucide="clipboard"></i> Copy summary</button><button class="b" id="rs1">Reset &amp; new result</button></div>
+<div class="em" id="dm" style="color:var(--mut);margin-top:8px"></div>
+<img id="prev" alt="Generated result card">
+</section>
+</div>
+
+<div class="tp" data-t="ch">
+<section class="card"><h2><i data-lucide="chart-no-axes-combined"></i> Animated marks graph</h2>
+<div id="anim"><div class="btns" style="margin:0 0 12px"><button class="b" id="rplay"><i data-lucide="rotate-ccw"></i> Replay animation</button></div>
+<div class="lc" id="lcw"></div><div id="race" style="margin-top:18px"></div></div></section>
+<div class="g g2">
+<section class="card"><h2>Subject-wise progress</h2><div id="bars"></div></section>
+<section class="card"><h2>Subject ranking</h2><div id="rank"></div></section>
+</div>
+<section class="card"><h2>Performance chart</h2><div class="chart" id="ch"></div></section>
+<div class="g g2"><section class="card"><h2>🥧 Share of written marks</h2><div class="cv" id="pie"></div></section><section class="card"><h2>🥧 Where your 700 goes</h2><div class="cv" id="pie2"></div></section></div>
+<section class="card"><h2>⬡ Seven-subject overview</h2><div class="cv" id="rad"></div></section>
+</div>
+<div class="tp" data-t="cmp">
+<section class="card"><h2><i data-lucide="users"></i> Compare with others</h2>
+<p style="margin:0 0 12px;font-size:13px;color:var(--mut)">Add a friend’s or classmate’s marks (up to 4 people) to compare subject by subject. Nothing is saved or uploaded.</p>
+<div class="g g3"><div><label for="cn">Name</label><input id="cn" placeholder="Classmate’s name" maxlength="20" autocomplete="off"></div></div>
+<div class="g g3" id="cm" style="margin-top:12px"></div>
+<div class="em" id="ce"></div>
+<div class="btns" style="margin-top:8px"><button class="b p" id="pa">＋ Add to comparison</button><button class="b" id="pclr">Clear all</button></div>
+<div id="cmp" style="margin-top:16px"></div></section>
+</div>
+<div class="tp" data-t="ins">
+<section class="card"><h2>🎯 Next grade target</h2><div id="tgt"></div></section>
+
+<section class="card an"><h2><i data-lucide="brain-circuit"></i> Performance analysis</h2><div id="an"></div></section>
+</div>
+</div>
+
+<div class="tp" data-t="help">
+<section class="card"><h2><i data-lucide="circle-help"></i> How to use</h2><ol class="hl"><li><b>Sign in:</b> choose Student on the home screen, then sign in or create your student account. Your details are filled in for you.</li><li><b>Enter marks:</b> type the student’s name, roll, section and marks (0–90) for all 7 subjects, then press <b>Generate Result</b>.</li><li><b>Result:</b> see the overall score, grade and the printable report card. Download it as a PNG or PDF.</li><li><b>Charts:</b> watch the animated graph, then explore progress bars, rankings, pie charts and the seven-sided overview.</li><li><b>Insights:</b> read your next-grade target and personalised advice.</li><li><b>Compare:</b> add up to 4 classmates’ marks to compare side by side.</li></ol></section>
+<div class="g g2">
+<section class="card"><h2>🧮 How marks are calculated</h2><ul class="hl"><li>Each of the 7 subjects is out of <b>90</b>, giving <b>630</b> written marks.</li><li>A fixed <b>70 internal</b> marks are added, so the total is <b>700</b>.</li><li>Percentage = total ÷ 7.</li><li>Pass: at least <b>30/90</b> in every subject.</li><li>Equal marks share the same rank.</li></ul></section>
+<section class="card"><h2><i data-lucide="medal"></i> Grade scale</h2><div class="chart"><table class="ct"><tr><th>Grade</th><th>Percentage</th><th>Remark</th></tr><tr><td>A+</td><td>90 and above</td><td>Outstanding</td></tr><tr><td>A</td><td>80–89</td><td>Excellent</td></tr><tr><td>B+</td><td>70–79</td><td>Very Good</td></tr><tr><td>B</td><td>60–69</td><td>Good</td></tr><tr><td>C</td><td>50–59</td><td>Satisfactory</td></tr><tr><td>D</td><td>40–49</td><td>Needs Improvement</td></tr><tr><td>E</td><td>Below 40</td><td>Poor</td></tr></table></div></section>
+</div>
+<section class="card"><h2>💬 Frequently asked questions</h2>
+<details><summary>Is my data stored anywhere?</summary><p>No. Everything is calculated inside your browser. Nothing is uploaded or saved.</p></details>
+<details><summary>Why are some tabs locked?</summary><p>Result, Charts, Insights and Compare need a result first. Fill in the marks and press Generate Result.</p></details>
+<details><summary>How do I download my result card?</summary><p>Open the Result tab and use Download PNG or Download PDF. If a download is blocked, press and hold the card image to save it.</p></details>
+<details><summary>Can the internal marks be changed?</summary><p>No. Internal marks are fixed at 70 and added to the written total.</p></details>
+<details><summary>Where is my history saved?</summary><p>Every result you generate is saved automatically in this browser on this device only. Use Export all as CSV in the History tab to keep a copy.</p></details>
+<details><summary>How do I edit marks without starting over?</summary><p>Tap Edit marks on the Result tab, or Edit marks next to a saved result in History. Change the marks and press Update Result.</p></details>
+<details><summary>Does it work offline?</summary><p>Calculations always run on your device. For full offline use, host index.html together with sw.js. After one online visit the app then opens without internet. The preview inside Claude can’t install it.</p></details>
+<details><summary>Keyboard shortcuts</summary><p>Tab and Shift+Tab move between controls. On the tab bar use the arrow keys, Home and End, then Enter. Alt+1 to Alt+8 jump to a tab. Ctrl or Cmd+Enter generates the result. Esc closes a dialog.</p></details>
+<details><summary>How does comparison work?</summary><p>You type in a classmate’s marks yourself. It is only a side-by-side view on your device.</p></details>
+</section>
+<section class="card"><h2>ℹ️ About</h2><p style="margin:0 0 10px">Test Examination Result is a free marksheet and analysis tool for schools. It turns 7 subject marks into a full report with charts, rankings and advice.</p><ul class="hl"><li><b>Version 8.0:</b> home screen with separate Student and Teacher portals, secure sign-in with Firebase Authentication and a log out button.</li><li><b>7.0:</b> student sign-in as the entry screen and a new Home dashboard.</li><li><b>6.1:</b> smoother circular reveal for the theme switch.</li><li><b>6.0:</b> student login and an almost instant theme switch.</li><li><b>5.1:</b> new detailed scorecard layout for the PNG and PDF.</li><li><b>5.0:</b> refined interface, smooth animated theme switching and bug fixes.</li><li><b>3.4:</b> saved history, editing, CSV export, school logo, accessibility and offline support.</li><li><b>3.3:</b> tabs, Help &amp; About and animated graphs.</li><li><b>3.2:</b> emerald, cream and gold design with smoother motion.</li><li><b>3.0–3.1:</b> pie and radar charts, comparison and a visual refresh.</li></ul></section>
+<section class="card an" id="legal"><h2>© Copyright, trademark &amp; terms of use</h2>
+<p><b>Test Examination Result™</b> — By Swastik.</p>
+<p>© 2026 Swastik. All rights reserved. The design, source code, text, graphics, layout, charts and the name “Test Examination Result” are original works protected under applicable copyright law, including the Copyright Act, 1957 (India) and international conventions such as the Berne Convention. The name and branding are claimed as an unregistered trademark (™) of Swastik, subject to the Trade Marks Act, 1999 (India) and equivalent laws elsewhere.</p>
+<h3>You may</h3><ul><li>Use this tool for personal, educational and non-commercial school purposes to create and share student result cards.</li><li>Keep copies of the result cards you generate from your own data.</li></ul>
+<h3>You may not, without written permission from Swastik</h3><ul><li>Copy, clone, republish, sell, sublicense or host this work, or substantial parts of it, as your own.</li><li>Remove or change the copyright, trademark or “By Swastik” notices.</li><li>Use the name “Test Examination Result” or its branding in a way that suggests endorsement or confuses people about its source.</li><li>Use it to create false, misleading or fraudulent marksheets, or to impersonate any school or board.</li></ul>
+<h3>Disclaimer</h3><p>This tool is provided “as is”, without warranty of any kind. Results are calculated from the marks you enter and are for information only. They are not an official certificate, so always check them against your school’s official records. To the extent the law allows, Swastik is not liable for any loss arising from its use.</p>
+<h3>Your data</h3><p>Marks, history, school name and logo stay in your own browser storage and are never uploaded.</p>
+<p style="font-size:12px;color:var(--mut)">This notice is general information, not legal advice. For stronger protection, consider registering the work and the mark with the relevant authorities and speak to a qualified lawyer.</p></section>
+</div>
+
+<div class="tp" data-t="hist">
+<section class="card"><h2><i data-lucide="history"></i> Result history</h2>
+<p class="cap" id="hn" style="text-align:left;margin:0 0 12px"></p>
+<div class="g g2"><div><label for="hq">Search saved results</label><input id="hq" type="search" placeholder="Name, roll or section" autocomplete="off"></div></div>
+<div class="btns"><button class="b p" id="ex1"><i data-lucide="download"></i> Export all as CSV</button><button class="b" id="hc">🗑 Clear all history</button></div>
+<div id="hlist" style="margin-top:14px"></div></section>
+</div>
+
+<div class="tp" data-t="stu">
+
+<section class="card" id="sli" hidden><h2><i data-lucide="user-round"></i> My profile</h2>
+<div class="prof"><div class="av" id="st_av" aria-hidden="true"></div><div><div style="font:700 20px Inter" id="st_nm"></div><div class="cap" style="text-align:left;margin:2px 0 0" id="st_meta"></div></div></div>
+<div class="stats" style="margin-top:16px"><div class="st"><span>My saved results</span><div id="st_n">0</div></div><div class="st"><span>Best percentage</span><div id="st_best">–</div></div><div class="st"><span>Latest total</span><div id="st_last">–</div></div></div>
+<label style="display:flex;gap:10px;align-items:center;margin-top:16px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)"><input type="checkbox" id="st_all" style="width:20px;height:20px"> Also show other students’ results in History</label>
+<div class="btns"><button class="b p" id="st_go1" type="button"><i data-lucide="pencil"></i> Enter new marks</button><button class="b" id="st_go2" type="button"><i data-lucide="history"></i> My history</button><button class="b" id="st_out" type="button">Sign out</button><button class="b" id="st_del" type="button">Delete profile</button></div>
+</section>
+</div>
+
+
+
+<div class="tp" data-t="set">
+<section class="card"><h2><i data-lucide="school"></i> School identity</h2>
+<div class="g g2"><div><label for="sn">School name on the result card</label><input id="sn" maxlength="24" placeholder="SM" autocomplete="off"></div>
+<div><label for="lf">School logo (PNG or JPG)</label><input id="lf" type="file" accept="image/*"></div></div>
+<div style="display:flex;align-items:center;gap:16px;margin-top:16px;flex-wrap:wrap"><div class="lp" id="lp" aria-hidden="true"></div><div><button class="b" id="lr">Remove logo</button><p class="cap" style="text-align:left">The logo is resized and stored only on this device. It appears in the header and on the result card.</p></div></div></section>
+<section class="card"><h2>💾 Data &amp; offline</h2>
+<ul class="hl"><li id="hs"></li></ul>
+<div class="btns"><button class="b p" id="ex2"><i data-lucide="download"></i> Export all as CSV</button><button class="b" id="hc2">🗑 Clear all history</button></div></section>
+</div>
+</main>
+<div id="mdl" class="mdl" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="mt" aria-describedby="mm"><h3 id="mt"></h3><p id="mm"></p><div class="btns"><button class="b" id="mc">Cancel</button><button class="b p" id="mo">Confirm</button></div></div></div>
+<div class="ft">© 2026 Swastik · Test Examination Result™ · Calculations run in your browser; nothing is uploaded.</div>
+
+<script>
+const S=["Bengali","English","Mathematics","Physical Science","Life Science","History","Geography"],SH=["Beng","Eng","Math","PhySc","LifeSc","Hist","Geog"];
+const $=id=>document.getElementById(id);
+const tips={Bengali:"read varied prose daily and practise writing short compositions and summaries",English:"build vocabulary with daily reading and practise grammar plus letter and essay writing",Mathematics:"solve a few problems every day, revise formulas, and redo mistakes from past papers",History:"make a timeline of key events and revise using short notes and maps",Geography:"practise map work and link each chapter’s diagrams to its key concepts"};
+tips["Physical Science"]="revise laws and formulas, and practise numericals and labelled diagrams";
+tips["Life Science"]="draw and label diagrams repeatedly and revise processes step by step";
+$("mk").innerHTML=S.map((s,i)=>`<div><label for="m${i}">${s}</label><input id="m${i}" type="number" inputmode="decimal" min="0" max="90" step="0.5" placeholder="out of 90"><div class="em" id="e${i}"></div></div>`).join("");
+const gr=p=>p>=90?"A+":p>=80?"A":p>=70?"B+":p>=60?"B":p>=50?"C":p>=40?"D":"E";
+const rem=p=>p>=90?"Outstanding":p>=80?"Excellent":p>=70?"Very Good":p>=60?"Good":p>=50?"Satisfactory":p>=40?"Needs Improvement":"Poor";
+const lvlc=p=>p>=80?"#059669":p>=60?"#b8860b":p>=40?"#c2623d":"#9f1d1d";
+const f1=n=>Number.isInteger(n)?String(n):n.toFixed(1);
+let cur=null;
+
+function read(){
+  let ok=true;const d={marks:[]};
+  const chk=(id,e,v,msg)=>{const bad=!v;$(id).classList.toggle("err",bad);$(id).setAttribute("aria-invalid",bad);$(e).textContent=bad?msg:"";if(bad)ok=false};
+  d.name=$("nm").value.trim();d.roll=$("rl").value.trim();d.sec=$("sc").value.trim();d.exam=($("ex").value.trim()||"Test Examination").slice(0,28).toUpperCase();
+  chk("nm","e_nm",d.name,"Enter the student’s name");chk("rl","e_rl",d.roll,"Enter the roll number");chk("sc","e_sc",d.sec,"Enter the section");
+  S.forEach((s,i)=>{const raw=$("m"+i).value.trim(),v=Number(raw);
+    const good=raw!==""&&isFinite(v)&&v>=0&&v<=90;
+    $("m"+i).classList.toggle("err",!good);$("m"+i).setAttribute("aria-invalid",!good);$("e"+i).textContent=good?"":(raw===""?"Enter marks":"Marks must be between 0 and 90");
+    if(!good)ok=false;d.marks.push(v)});
+  return ok?d:null;
+}
+function calc(d){
+  const w=d.marks.reduce((a,b)=>a+b,0),tot=w+70,pct=tot/7,g=gr(pct);
+  const subs=S.map((n,i)=>({n,sh:SH[i],m:d.marks[i],p:d.marks[i]/90*100}));
+  const sorted=[...subs].sort((a,b)=>b.m-a.m);
+  let r=0;sorted.forEach((s,i)=>{if(i===0||s.m!==sorted[i-1].m)r=i+1;s.rank=r});
+  const pass=subs.every(s=>s.m>=30);
+  return{...d,w,tot,pct,g,subs,sorted,pass,hi:sorted[0],lo:sorted[sorted.length-1],lvl:pct>=90?"Outstanding":pct>=80?"Excellent":pct>=70?"Very Good":pct>=60?"Good":pct>=50?"Average":pct>=40?"Below Average":"Needs Attention"};
+}
+function show(R){
+  $("res").style.display="block";
+  const c=lvlc(R.pct);
+  $("stt").innerHTML="";
+  const items=[["Student",R.name],["Roll / Section",R.roll+" / "+R.sec],["Total (out of 700)",f1(R.tot)],["Written + Internal",f1(R.w)+" + 70"],["Percentage",R.pct.toFixed(2)+"%"],["Grade · Result",R.g+" · "+(R.pass?"PASS":"FAIL")],["Strongest",R.hi.n+" ("+f1(R.hi.m)+")"],["Weakest",R.lo.n+" ("+f1(R.lo.m)+")"]];
+  items.forEach(([a,b])=>{const e=document.createElement("div");e.className="st";const s=document.createElement("span");s.textContent=a;const v=document.createElement("div");v.textContent=b;e.append(s,v);$("stt").append(e)});
+  $("lvl").textContent="Overall: "+R.lvl;$("lvl").style.cssText=`background:${c}22;color:${c}`;
+  const rc=$("rc");rc.style.stroke=c;rc.style.strokeDashoffset=427.3;
+  let n=0;const tgt=R.pct,t0=performance.now();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{rc.style.strokeDashoffset=427.3*(1-Math.min(R.pct,100)/100)}));
+  (function tick(t){const k=Math.min((t-t0)/1100,1);$("pc").textContent=(tgt*k).toFixed(1)+"%";if(k<1)requestAnimationFrame(tick)})(t0);
+  $("bars").innerHTML=R.subs.map(s=>`<div class="bar"><div class="t"><span>${s.n}</span><span>${f1(s.m)}/90 · ${gr(s.p)}</span></div><div class="tr"><div class="f" data-w="${s.p}" style="background:${lvlc(s.p)}"></div></div></div>`).join("")+`<div class="bar"><div class="t"><span>Internal (fixed)</span><span>70/70</span></div><div class="tr"><div class="f" data-w="100" style="background:#064e3b"></div></div></div>`;
+  setTimeout(()=>document.querySelectorAll(".f").forEach(e=>e.style.width=e.dataset.w+"%"),60);
+  $("rank").innerHTML=R.sorted.map(s=>`<div class="rk"><i>${s.rank}</i>${s.n}<span>${f1(s.m)} · ${rem(s.p)}</span></div>`).join("");
+  const bw=56,H=240;let svg=`<svg viewBox="0 0 ${S.length*bw+40} ${H+34}" role="img" aria-label="Subject marks chart">`;
+  [0,45,90].forEach(v=>{const y=H-v/90*(H-30);svg+=`<line x1="30" x2="${S.length*bw+36}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="26" y="${y+4}" text-anchor="end" font-size="10" fill="var(--mut)">${v}</text>`});
+  R.subs.forEach((s,i)=>{const h=s.m/90*(H-30),x=40+i*bw;svg+=`<rect x="${x}" y="${H-h}" width="34" height="${h}" rx="6" fill="${lvlc(s.p)}"><animate attributeName="height" from="0" to="${h}" dur=".9s" fill="freeze"/><animate attributeName="y" from="${H}" to="${H-h}" dur=".9s" fill="freeze"/></rect><text x="${x+17}" y="${H-h-5}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">${f1(s.m)}</text><text x="${x+17}" y="${H+16}" text-anchor="middle" font-size="10" fill="var(--mut)">${SH[i]}</text>`});
+  $("ch").innerHTML=svg+"</svg>";
+  $("an").innerHTML=analysis(R);$("tgt").innerHTML=target(R);renderOverview(R);renderCmp();renderAnim(R);lock();a11y(R);{const sl=$("seal");sl.textContent="★ Grade "+R.g;sl.style.animation="none";void sl.offsetWidth;sl.style.animation=""}
+  drawPrev(R);
+  if(R.pct>=80)confetti();
+  setTimeout(()=>{go("res");const p=$("tp-res");p&&p.focus({preventScroll:true})},40);
+}
+function analysis(R){
+  const hi=R.hi,lo=R.lo,gap=hi.m-lo.m;
+  const strong=R.subs.filter(s=>s.p>=80),weak=R.subs.filter(s=>s.p<60);
+  const low2=[...R.sorted].reverse().slice(0,2);
+  let o=R.pct>=90?"This is an outstanding performance. You have mastered the syllabus and show excellent command across subjects.":R.pct>=80?"This is an excellent result with strong command across most subjects.":R.pct>=70?"A very good performance. You have a solid base and a few focused improvements can lift you into the top band.":R.pct>=60?"A good, steady performance. Consistent revision can move you to the next grade.":R.pct>=50?"An average result with clear room to grow. Targeted practice will make a visible difference.":"This result shows that more support and a structured study plan are needed, but it is very recoverable with steady effort.";
+  let h=`<p><b>Overview:</b> ${esc(R.name)} scored <b>${f1(R.tot)}/700</b> (${R.pct.toFixed(2)}%), Grade <b>${R.g}</b>. ${o}${R.pass?"":" Some subjects are below the pass mark of 30, so these need priority."}</p>`;
+  h+=`<p><b>Highest:</b> ${hi.n} with ${f1(hi.m)}/90 (${hi.p.toFixed(1)}%). <b>Lowest:</b> ${lo.n} with ${f1(lo.m)}/90 (${lo.p.toFixed(1)}%). ${gap===0?"Your marks are perfectly balanced.":gap<=10?"Your marks are very consistent, with only a "+f1(gap)+"-mark spread.":"There is a "+f1(gap)+"-mark gap between your best and weakest subject, so balancing them is the quickest way to raise your total."}</p>`;
+  h+=`<h3>💪 Strengths</h3><ul>${(strong.length?strong:[hi]).map(s=>`<li>${s.n} – ${f1(s.m)}/90 (${rem(s.p)}). Keep up the habits that work here.</li>`).join("")}</ul>`;
+  h+=`<h3>🎯 Areas to improve</h3><ul>${(weak.length?weak:[lo]).map(s=>`<li>${s.n} – ${f1(s.m)}/90 (${rem(s.p)}).</li>`).join("")}</ul>`;
+  h+=`<h3>📘 Personalised advice</h3><ul>${low2.map(s=>`<li><b>${s.n}:</b> ${tips[s.n]}. Aim for about ${f1(Math.min(90,Math.ceil(s.m+8)))}/90 next time.</li>`).join("")}<li>Use ${hi.n} as your model: apply the same study routine to ${lo.n}.</li><li>Practise previous years’ question papers under timed conditions.</li></ul>`;
+  h+=`<h3>🌟 Encouragement</h3><p>${R.pct>=80?"Fantastic work! Stay curious and keep challenging yourself.":R.pct>=60?"You are on the right track. Small daily efforts add up to big results. Keep going!":"Every great result starts with one small step. Believe in yourself, ask teachers for help, and keep trying. You can improve."}</p>`;
+  return h;
+}
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function target(R){
+  if(R.pct>=90)return `<p>You are already in the top grade band (<b>A+</b>). Keep every subject above 72/90 to stay there.</p>`;
+  const t=[90,80,70,60,50,40].filter(v=>v>R.pct).pop(),need=Math.ceil(t*7-R.tot);
+  const ws=[...R.sorted].reverse().slice(0,3),per=Math.ceil(need/ws.length),room=ws.reduce((a,s)=>a+(90-s.m),0);
+  let h=`<p>Next grade: <b>${gr(t)}</b> at ${t}%. You need <b>${f1(need)} more marks</b> (a total of ${f1(R.tot+need)}/700).</p>`;
+  h+=need<=room?`<p>A realistic plan is about <b>${per}</b> extra marks in each of your three weakest subjects: ${ws.map(s=>s.n+" → "+f1(Math.min(90,s.m+per))+"/90").join(", ")}.</p>`:`<p>This gap is wider than your three weakest subjects can cover, so spread the improvement across all subjects.</p>`;
+  return h+`<div class="bar"><div class="tr"><div class="f" data-w="${Math.max(0,Math.min(100,(R.pct-(t-10))/10*100))}" style="background:var(--pri)"></div></div></div>`;
+}
+/* ---------- v3 charts & compare ---------- */
+const PC=["#d4a017","#c2623d","#7c9a6d","#8b5e3c"],peers=[];
+function pieSvg(items,label){
+  const tot=items.reduce((a,i)=>a+i.v,0)||1;let a=-Math.PI/2,lg="",sv=`<svg viewBox="0 0 340 190" role="img" aria-label="${label}"><g transform="translate(95 95)">`;
+  items.forEach((it,i)=>{const f=it.v/tot,b=a+f*2*Math.PI;
+    if(f>=.9999)sv+=`<circle r="85" fill="${it.c}"/>`;
+    else if(f>0){const x1=85*Math.cos(a),y1=85*Math.sin(a),x2=85*Math.cos(b),y2=85*Math.sin(b);sv+=`<path d="M0 0L${x1} ${y1}A85 85 0 ${f>.5?1:0} 1 ${x2} ${y2}Z" fill="${it.c}" stroke="var(--card)" stroke-width="2"/>`}
+    a=b;lg+=`<rect x="200" y="${14+i*24}" width="11" height="11" rx="3" fill="${it.c}"/><text x="217" y="${23+i*24}" font-size="11" fill="var(--ink)">${it.l} ${(f*100).toFixed(1)}%</text>`});
+  return sv+`</g>${lg}</svg>`;
+}
+function radar(series){
+  const n=7,cx=150,cy=140,r=100,pt=(i,k)=>{const an=-Math.PI/2+i*2*Math.PI/n;return[cx+r*k*Math.cos(an),cy+r*k*Math.sin(an)]};
+  let s=`<svg viewBox="0 0 300 285" role="img" aria-label="Seven-sided subject radar chart">`;
+  [.25,.5,.75,1].forEach(k=>{s+=`<polygon points="${S.map((_,i)=>pt(i,k).join(",")).join(" ")}" fill="none" stroke="var(--line)"/>`});
+  S.forEach((_,i)=>{const[p,q]=pt(i,1),[lx,ly]=pt(i,1.17);s+=`<line x1="${cx}" y1="${cy}" x2="${p}" y2="${q}" stroke="var(--line)"/><text x="${lx}" y="${ly+3}" text-anchor="middle" font-size="10" fill="var(--mut)">${SH[i]}</text>`});
+  series.forEach(se=>{const k=v=>Math.max(0,Math.min(1,v/90));s+=`<polygon points="${se.v.map((v,i)=>pt(i,k(v)).join(",")).join(" ")}" fill="${se.c}" fill-opacity=".18" stroke="${se.c}" stroke-width="2.2"/>`;se.v.forEach((v,i)=>{const[p,q]=pt(i,k(v));s+=`<circle cx="${p}" cy="${q}" r="3" fill="${se.c}"/>`})});
+  return s+"</svg>";
+}
+function renderOverview(R){
+  const C=["#064e3b","#059669","#34d399","#d4a017","#c2623d","#7c9a6d","#a8a29e"];
+  $("pie").innerHTML=pieSvg(R.subs.map((s,i)=>({l:s.sh,v:s.m,c:C[i]})),"Pie chart of each subject’s share of written marks")+`<p class="cap">Share of each subject in your ${f1(R.w)} written marks</p>`;
+  $("pie2").innerHTML=pieSvg([{l:"Written",v:R.w,c:"#047857"},{l:"Internal",v:70,c:"#d4a017"},{l:"Marks lost",v:630-R.w,c:"#dccfa8"}],"Pie chart of the 700 total")+`<p class="cap">Out of 700: scored ${f1(R.tot)}, lost ${f1(630-R.w)}</p>`;
+  $("rad").innerHTML=radar([{v:R.marks,c:"#047857"},{v:Array(7).fill(30),c:"#c2623d"}])+`<div class="lgd"><span><i style="background:#047857"></i>Your marks</span><span><i style="background:#c2623d"></i>Pass mark (30)</span></div><p class="cap">Closer to the outer edge means closer to 90/90. A rounder shape means more balanced subjects.</p>`;
+}
+function renderCmp(){
+  const R=last,box=$("cmp");
+  if(!R){box.innerHTML="";return}
+  if(!peers.length){box.innerHTML=`<p class="cap" style="text-align:left">No one added yet. Add a classmate above to see a side-by-side comparison.</p>`;return}
+  const all=[{name:"You",m:R.marks,c:"#047857"},...peers.map((p,i)=>({name:p.name,m:p.m,c:PC[i]}))],tot=m=>m.reduce((x,y)=>x+y,0)+70;
+  const order=[...all].sort((a,b)=>tot(b.m)-tot(a.m)),tm=Math.max(...all.map(a=>tot(a.m)));
+  let h=`<div class="chips">${peers.map((p,i)=>`<button class="b" data-i="${i}"><span style="color:${PC[i]}">●</span> ${esc(p.name)} ✕</button>`).join("")}</div>`;
+  h+=`<div class="g g2"><div class="cv">${radar(all.map(a=>({v:a.m,c:a.c})))}<div class="lgd">${all.map(a=>`<span><i style="background:${a.c}"></i>${esc(a.name)}</span>`).join("")}</div></div>`;
+  h+=`<div class="chart"><table class="ct"><tr><th>Subject</th>${all.map(a=>`<th>${esc(a.name)}</th>`).join("")}<th>Avg</th></tr>`;
+  S.forEach((s,i)=>{const mx=Math.max(...all.map(a=>a.m[i])),av=all.reduce((x,a)=>x+a.m[i],0)/all.length;h+=`<tr><td>${s}</td>${all.map(a=>`<td class="${a.m[i]===mx?"top":""}">${f1(a.m[i])}</td>`).join("")}<td>${av.toFixed(1)}</td></tr>`});
+  h+=`<tr class="tt"><td>Total /700</td>${all.map(a=>`<td class="${tot(a.m)===tm?"top":""}">${f1(tot(a.m))}</td>`).join("")}<td>${(all.reduce((x,a)=>x+tot(a.m),0)/all.length).toFixed(1)}</td></tr></table></div></div>`;
+  h+=`<div class="note" style="margin:14px 0 0"><div>Your position: <b>${order.indexOf(all[0])+1} of ${all.length}</b> by total marks. Green cells show the top mark in each row.</div>${peers.map(p=>{const w=S.filter((_,i)=>R.marks[i]>p.m[i]).length,l=S.filter((_,i)=>R.marks[i]<p.m[i]).length,d=tot(R.marks)-tot(p.m);return `<div>You vs ${esc(p.name)}: ahead in ${w} subjects, behind in ${l}, total ${d>=0?"+":""}${f1(d)}.</div>`}).join("")}</div>`;
+  box.innerHTML=h;
+}
+/* ---------- result card (canvas) ---------- */
+function card(R,sc){
+  sc=sc||1.5;
+  const W=1240,H=1754,c=document.createElement("canvas");c.width=Math.round(W*sc);c.height=Math.round(H*sc);const x=c.getContext("2d");x.scale(sc,sc);
+  const FOR="#064e3b",EM="#047857",GD="#c9971c",TC="#c2623d",INK="#12261c",MUT="#6b7a63",LN="#e6dcc0",SOFT="#f6f0df",MINT="#e9f3ec",
+    SANS="Inter,'Segoe UI',Roboto,Arial,sans-serif",MONO="ui-monospace,'SF Mono',Menlo,Consolas,'Roboto Mono',monospace";
+  const T=(t,px,py,o={})=>{x.font=o.f||`500 16px ${SANS}`;x.fillStyle=o.c||INK;x.textAlign=o.a||"left";x.textBaseline="middle";try{x.letterSpacing=o.ls||"0px"}catch(e){}x.fillText(String(t),px,py)};
+  const RR=(a,b,w,h,r,fill,stroke,lw)=>{x.beginPath();x.roundRect(a,b,w,h,r);if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw||1.5;x.stroke()}};
+  const wrap=(t,mw,fo)=>{const ws=String(t).split(" "),L=[];let l="",lim=mw-(fo||0);for(const w of ws){const u=l?l+" "+w:w;if(x.measureText(u).width>lim&&l){L.push(l);l=w;lim=mw}else l=u}if(l)L.push(l);return L};
+  const fit=(t,f,mw,max,min)=>{let z=max;do{x.font=f.replace("#",z);if(x.measureText(t).width<=mw)break;z--}while(z>min);return z};
+  const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+  x.fillStyle="#fffaf0";x.fillRect(0,0,W,H);
+  x.save();x.globalAlpha=.035;x.translate(W/2,H/2+40);x.rotate(-.5);T(SCHOOL.toUpperCase().slice(0,6),0,0,{f:`800 ${SCHOOL.length>4?220:300}px ${SANS}`,c:FOR,a:"center"});x.restore();
+  x.fillStyle=FOR;x.fillRect(0,0,600,9);x.fillStyle=EM;x.fillRect(600,0,380,9);x.fillStyle=GD;x.fillRect(980,0,260,9);
+  // header
+  T("STUDENT PERFORMANCE · ACADEMIC SNAPSHOT",84,94,{f:`600 14px ${MONO}`,c:EM,ls:"4px"});
+  T("Academic Performance Report",84,146,{f:`800 54px ${SANS}`,c:FOR,ls:"-1.2px"});
+  T("Subject-wise score analysis with internal marks added.",84,198,{f:`400 17px ${SANS}`,c:MUT});
+  T("Prepared as a detailed academic progress overview.",84,223,{f:`400 17px ${SANS}`,c:MUT});
+  RR(900,64,256,134,18,"#fff",LN);
+  if(logoImg&&logoImg.complete&&logoImg.naturalWidth){x.save();x.beginPath();x.arc(942,106,24,0,7);x.clip();x.drawImage(logoImg,918,82,48,48);x.restore()}
+  else{x.beginPath();x.arc(942,106,24,0,7);x.fillStyle=FOR;x.fill();T(SCHOOL.toUpperCase().slice(0,3),942,106,{f:`800 15px ${SANS}`,c:"#fff",a:"center"})}
+  const sn=SCHOOL.toUpperCase().slice(0,16),z=fit(sn,`800 #px ${SANS}`,170,22,11);T(sn,1136,106,{f:`800 ${z}px ${SANS}`,c:FOR,a:"right"});
+  const ex=(R.exam||"TEST EXAMINATION").slice(0,28),z2=fit(ex,`600 #px ${SANS}`,200,14,10);T(ex,1136,146,{f:`600 ${z2}px ${SANS}`,c:MUT,a:"right",ls:"1px"});
+  T(new Date().toLocaleDateString("en-GB",{month:"long",year:"numeric"}).toUpperCase(),1136,172,{f:`500 13px ${SANS}`,c:MUT,a:"right",ls:"1px"});
+  // prepared for
+  RR(84,256,1072,86,14,SOFT);x.fillStyle=EM;x.fillRect(84,256,5,86);
+  RR(110,277,46,46,12,FOR);const ini=R.name.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"?";T(ini,133,300,{f:`700 18px ${MONO}`,c:"#fff",a:"center"});
+  T("PREPARED FOR",178,280,{f:`600 11px ${MONO}`,c:MUT,ls:"3px"});
+  const nm=R.name.slice(0,34),zn=fit(nm,`700 #px ${SANS}`,420,26,15);T(nm,178,308,{f:`700 ${zn}px ${SANS}`,c:INK});
+  [["ROLL NO",R.roll.slice(0,8),660,INK],["SECTION",R.sec.slice(0,8),800,INK],["RESULT",R.pass?"PASS":"FAIL",940,R.pass?"#15803d":"#b91c1c"],["GRADE",R.g,1060,lvlc(R.pct)]].forEach(([l,v,px,col])=>{x.fillStyle=LN;x.fillRect(px-20,272,1.5,54);T(l,px,282,{f:`600 11px ${MONO}`,c:MUT,ls:"3px"});T(v,px,308,{f:`700 22px ${SANS}`,c:col})});
+  // KPI tiles
+  RR(84,372,300,124,18,FOR);
+  T("OVERALL SCORE",110,398,{f:`600 12px ${MONO}`,c:"#a7d9c2",ls:"3px"});
+  const ts=f1(R.tot);T(ts,110,446,{f:`800 50px ${SANS}`,c:"#fff",ls:"-1px"});x.font=`800 50px ${SANS}`;T("/ 700",110+x.measureText(ts).width+10,452,{f:`600 22px ${SANS}`,c:"#cfe9dc"});
+  T(R.pct.toFixed(2)+"% · Including internal",110,478,{f:`400 14px ${SANS}`,c:"#cfe9dc"});
+  const gg=x.createLinearGradient(310,396,372,458);gg.addColorStop(0,"#f6d77a");gg.addColorStop(1,"#c9971c");x.beginPath();x.arc(340,430,31,0,7);x.fillStyle=gg;x.fill();T(R.g,340,431,{f:`800 28px ${SANS}`,c:"#3b2a05",a:"center"});
+  [[400,"WRITTEN TOTAL",f1(R.w),"Out of 630"],[657,"INTERNAL ADDED","+70","Fixed · added to total"],[914,"AVERAGE / SUBJECT",(R.w/7).toFixed(2),"Out of 90"]].forEach(([px,l,v,sub])=>{RR(px,372,242,124,18,"#fff",LN);T(l,px+24,398,{f:`600 12px ${MONO}`,c:MUT,ls:"3px"});T(v,px+24,446,{f:`800 46px ${SANS}`,c:FOR,ls:"-1px"});T(sub,px+24,478,{f:`400 14px ${SANS}`,c:MUT})});
+  // subject table
+  T("01 / Subject-wise performance",84,548,{f:`700 23px ${SANS}`,c:FOR});T("TOTAL = WRITTEN + 70",1156,550,{f:`500 13px ${MONO}`,c:MUT,a:"right",ls:"1px"});
+  x.fillStyle=SOFT;x.fillRect(84,574,1072,42);
+  [["SUBJECT",104,"left"],["WRITTEN",330,"center"],["PERFORMANCE",400,"left"],["SCORE %",735,"center"],["GRADE",810,"center"],["RANK",875,"center"],["REMARK",925,"left"]].forEach(([l,px,al])=>T(l,px,595,{f:`700 12px ${SANS}`,c:MUT,a:al,ls:"2px"}));
+  R.subs.forEach((sb,i)=>{const y=616+i*58,col=lvlc(sb.p);
+    T(sb.n,104,y+29,{f:`600 18px ${SANS}`});T(f1(sb.m)+" / 90",330,y+29,{f:`700 18px ${MONO}`,a:"center"});
+    RR(400,y+24,280,10,5,"#eadfc2");RR(400,y+24,Math.max(10,280*sb.p/100),10,5,col);
+    RR(703,y+14,64,30,9,col+"22");T(Math.round(sb.p)+"%",735,y+29,{f:`700 14px ${SANS}`,c:col,a:"center"});
+    T(gr(sb.p),810,y+29,{f:`800 19px ${SANS}`,c:col,a:"center"});T("#"+sb.rank,875,y+29,{f:`700 16px ${MONO}`,c:INK,a:"center"});T(rem(sb.p),925,y+29,{f:`500 14px ${SANS}`,c:MUT});
+    x.fillStyle="#eadfc2";x.fillRect(84,y+57,1072,1.5)});
+  x.fillStyle=MINT;x.fillRect(84,1022,1072,54);x.fillStyle=FOR;x.fillRect(84,1022,1072,2.5);
+  T("TOTAL",104,1050,{f:`800 15px ${SANS}`,c:FOR,ls:"2px"});T("+ 70 internal marks",400,1050,{f:`500 14px ${SANS}`,c:MUT});T(f1(R.w)+" / 630",330,1050,{f:`700 18px ${MONO}`,c:FOR,a:"center"});
+  T(`${f1(R.tot)} / 700  ·  ${R.pct.toFixed(2)}%  ·  Grade ${R.g}`,1136,1050,{f:`800 19px ${SANS}`,c:FOR,a:"right"});
+  // insights
+  T("02 / Performance insights",84,1118,{f:`700 23px ${SANS}`,c:FOR});T("KEY METRICS",1156,1120,{f:`500 13px ${MONO}`,c:MUT,a:"right",ls:"1px"});
+  const so=R.sorted,hi=so[0],s2=so[1],lo=so[6],l2=so[5];
+  const ic=(k,cx,cy)=>{x.fillStyle=EM;x.strokeStyle=EM;x.lineWidth=3;x.beginPath();
+    if(k===0){x.moveTo(cx,cy-10);x.lineTo(cx+11,cy+8);x.lineTo(cx-11,cy+8);x.closePath();x.fill()}
+    else if(k===1){x.moveTo(cx,cy-11);x.lineTo(cx+11,cy);x.lineTo(cx,cy+11);x.lineTo(cx-11,cy);x.closePath();x.fill()}
+    else if(k===2){x.moveTo(cx,cy+10);x.lineTo(cx+11,cy-8);x.lineTo(cx-11,cy-8);x.closePath();x.fill()}
+    else{x.arc(cx,cy,12,0,7);x.stroke();x.beginPath();x.moveTo(cx,cy-6);x.lineTo(cx,cy+1);x.stroke();x.beginPath();x.arc(cx,cy+6,1.8,0,7);x.fill()}};
+  [[84,1144,"Top subject · "+hi.n,`${f1(hi.m)}/90 — your strongest result${hi.p>=80?", showing excellent command of the subject.":". A solid base to build on."}`],
+   [628,1144,"Second strongest · "+s2.n,`${f1(s2.m)}/90 — ${s2.p>=75?"a strong performance and a reliable scoring area.":"a steady performance with room to grow."}`],
+   [84,1262,"Priority subject · "+lo.n,`${f1(lo.m)}/90 — the clearest improvement opportunity; consistent practice should be prioritised.`],
+   [628,1262,"Next focus · "+l2.n,`${f1(l2.m)}/90 — strengthen concepts and revise weak chapters with timed practice.`]].forEach(([px,py,ti,bd],i)=>{
+    RR(px,py,528,108,18,"#fff",LN);RR(px+22,py+30,48,48,12,MINT);ic(i,px+46,py+54);
+    T(ti,px+90,py+32,{f:`700 17px ${SANS}`});x.font=`400 14px ${SANS}`;wrap(bd,410).slice(0,3).forEach((l,j)=>T(l,px+90,py+60+j*21,{f:`400 14px ${SANS}`,c:MUT}))});
+  // distribution + actions
+  RR(84,1392,508,244,18,"#fff",LN);T("03 / Score distribution",110,1428,{f:`700 20px ${SANS}`,c:FOR});
+  const bands=[["90% and above",p=>p>=90],["80%–89%",p=>p>=80&&p<90],["70%–79%",p=>p>=70&&p<80],["60%–69%",p=>p>=60&&p<70],["Below 60%",p=>p<60]];
+  bands.forEach(([l,f],i)=>{const n=R.subs.filter(sb=>f(sb.p)).length,y=1462+i*26;T(l,110,y,{f:`400 15px ${SANS}`,c:MUT});T(`${n} subject${n===1?"":"s"}`,566,y,{f:`700 15px ${MONO}`,a:"right"})});
+  x.font=`400 13.5px ${SANS}`;wrap(`The score profile is strongest in ${hi.n} and ${s2.n}, with the largest scope for improvement in ${lo.n} and ${l2.n}.`,456).slice(0,2).forEach((l,j)=>T(l,110,1596+j*19,{f:`400 13.5px ${SANS}`,c:MUT}));
+  RR(612,1392,544,244,18,"#fff",LN);T("04 / Recommended action",638,1428,{f:`700 20px ${SANS}`,c:FOR});
+  const t7=[90,80,70,60,50,40].filter(v=>v>R.pct).pop(),need=Math.ceil((t7||0)*7-R.tot);
+  const acts=[[lo.n+":",tips[lo.n]],[l2.n+":",tips[l2.n]],R.pct>=90?["Top grade:","keep every subject above 72/90 to stay in the A+ band."]:["Next grade ("+gr(t7)+"):","about "+f1(need)+" more marks overall."],["Strong subjects:","maintain through timed revision."]];
+  let ay=1466;acts.forEach(([lb,tx])=>{x.fillStyle=GD;x.beginPath();x.arc(646,ay,5,0,7);x.fill();x.font=`700 15px ${SANS}`;const lw=x.measureText(lb).width+6;T(lb,662,ay,{f:`700 15px ${SANS}`});x.font=`400 15px ${SANS}`;const L=wrap(cap(tx)+(/[.]$/.test(tx)?"":"."),470,lw);L.forEach((l,j)=>T(l,j===0?662+lw:662,ay+j*21,{f:`400 15px ${SANS}`,c:MUT}));ay+=L.length*21+13});
+  // signatures + footer
+  x.strokeStyle=MUT;x.lineWidth=1.3;[[120,"Class Teacher"],[880,"Headmaster"]].forEach(([px,l])=>{x.beginPath();x.moveTo(px,1670);x.lineTo(px+240,1670);x.stroke();T(l,px+120,1688,{f:`500 13px ${SANS}`,c:MUT,a:"center"})});
+  x.fillStyle=LN;x.fillRect(84,1710,1072,1.5);
+  T("ACADEMIC REPORT · "+ex,84,1731,{f:`700 12px ${SANS}`,c:MUT});T(`${f1(R.w)} written + 70 internal = ${f1(R.tot)} / 700`,620,1731,{f:`400 12px ${SANS}`,c:MUT,a:"center"});T("Test Examination Result™ · By Swastik",1156,1731,{f:`400 12px ${SANS}`,c:MUT,a:"right"});
+  return c;
+}
+async function drawPrev(R){
+  try{await Promise.all(["800 30px 'Playfair Display'","700 20px Inter","500 20px Inter","800 20px Inter","600 20px Inter"].map(f=>document.fonts.load(f)))}catch(e){}
+  try{await logoReady}catch(e){}
+  cur=card(R,1.5);$("prev").src=cur.toDataURL("image/jpeg",.9);
+  $("dm").textContent="Tip: if a download is blocked, press and hold the image below to save it.";
+}
+const fname=ext=>"Test_Result_"+(cur&&last?last.name.replace(/[^a-z0-9]+/gi,"_"):"Student")+"."+ext;
+let last=null;
+async function save(blob,ext,fn){
+  const name=fn||fname(ext);
+  let dl=null;try{dl=window.claude?await claude.use("downloads"):null}catch(e){}
+  if(dl){try{await dl.save({filename:name,data:blob});return}catch(e){if(e&&e.code==="declined")return}}
+  try{const f=new File([blob],name,{type:blob.type||"application/octet-stream"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==="AbortError")return}
+  const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+  $("dm").textContent="If nothing downloaded, press and hold the card image below to save it.";
+}
+const dataBlob=u=>{const[h,b]=u.split(","),m=/:(.*?);/.exec(h)[1],bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:m})};
+$("dp").onclick=()=>{if(!cur)return;cur.toBlob(b=>save(b||dataBlob(cur.toDataURL("image/png")),"png"),"image/png")};
+async function makePdf(c){
+  const jb=await new Promise(r=>c.toBlob(r,"image/jpeg",.92));if(!jb)throw 0;
+  const jp=new Uint8Array(await jb.arrayBuffer()),enc=new TextEncoder(),parts=[],off=[];let len=0;
+  const add=u=>{parts.push(u);len+=u.length},txt=t=>add(enc.encode(t)),obj=(n,body)=>{off[n]=len;txt(n+" 0 obj\n"+body+"\nendobj\n")};
+  txt("%PDF-1.4\n");
+  obj(1,"<</Type/Catalog/Pages 2 0 R>>");obj(2,"<</Type/Pages/Kids[3 0 R]/Count 1>>");
+  obj(3,"<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>");
+  off[4]=len;txt(`4 0 obj\n<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jp.length}>>\nstream\n`);add(jp);txt("\nendstream\nendobj\n");
+  const cs="q 595.28 0 0 841.89 0 0 cm /Im0 Do Q";obj(5,`<</Length ${cs.length}>>\nstream\n${cs}\nendstream`);
+  const x=len;let xr="xref\n0 6\n0000000000 65535 f \n";for(let i=1;i<=5;i++)xr+=String(off[i]).padStart(10,"0")+" 00000 n \n";
+  txt(xr+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+  return new Blob(parts,{type:"application/pdf"});
+}
+$("df").onclick=async()=>{if(!cur)return;try{save(await makePdf(cur),"pdf")}catch(e){$("dm").textContent="Couldn’t build the PDF. Use Download PNG instead."}};
+
+/* ---------- confetti ---------- */
+function confetti(){
+  const cv=$("cf"),x=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
+  const cols=["#047857","#5fd3a0","#facc15","#22c55e","#c2623d","#fff"];
+  const P=Array.from({length:160},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,w:6+Math.random()*7,h:8+Math.random()*8,v:2+Math.random()*4,r:Math.random()*6,s:(Math.random()-.5)*.3,d:(Math.random()-.5)*2,c:cols[Math.random()*cols.length|0]}));
+  const t0=performance.now();
+  (function f(t){x.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.y+=p.v;p.x+=p.d;p.r+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
+    if(t-t0<4200)requestAnimationFrame(f);else x.clearRect(0,0,cv.width,cv.height)})(t0);
+}
+
+/* ---------- events ---------- */
+$("go").onclick=()=>{const d=read();if(!d){const e=document.querySelector(".err");e&&e.focus();return}last=calc(d);saveRec(last);updateEditUI();show(last)};
+function reset(){setTimeout(()=>{const u=curStu();if(u)prefillStu(u)},0);["nm","rl","sc","ex",...S.map((_,i)=>"m"+i)].forEach(id=>{$(id).value="";$(id).classList.remove("err")});document.querySelectorAll(".em").forEach(e=>{if(e.id!=="dm")e.textContent=""});$("res").style.display="none";cur=last=null;peers.length=0;document.querySelectorAll("#res .card").forEach(c=>c.classList.remove("in"));curId=null;updateEditUI();lock();go("in",true);$("cmp").innerHTML="";$("cn").value="";S.forEach((_,i)=>$("c"+i).value="");$("prev").removeAttribute("src");window.scrollTo({top:0,behavior:"smooth"});$("nm").focus()}
+$("rs0").onclick=askReset;$("rs1").onclick=askReset;
+$("cm").innerHTML=S.map((s,i)=>`<div><label for="c${i}">${s}</label><input id="c${i}" type="number" inputmode="decimal" min="0" max="90" step="0.5" placeholder="out of 90"></div>`).join("");
+$("pa").onclick=()=>{const nm=$("cn").value.trim(),v=S.map((_,i)=>$("c"+i).value.trim());
+  if(!nm||v.some(x=>x===""||!isFinite(+x)||+x<0||+x>90)){$("ce").textContent="Enter a name and marks from 0 to 90 for all 7 subjects.";return}
+  if(peers.length>=4){$("ce").textContent="You can compare with up to 4 people.";return}
+  peers.push({name:nm,m:v.map(Number)});$("ce").textContent="";$("cn").value="";S.forEach((_,i)=>$("c"+i).value="");renderCmp()};
+$("pclr").onclick=()=>{peers.length=0;renderCmp()};
+$("cmp").onclick=e=>{const b=e.target.closest("[data-i]");if(b){peers.splice(+b.dataset.i,1);renderCmp()}};
+$("cp").onclick=async()=>{if(!last)return;const R=last,tx=`${SCHOOL} Result · ${R.name} · Roll ${R.roll} · Section ${R.sec}\nTotal: ${f1(R.tot)}/700 (630 Written + 70 Internal)\nPercentage: ${R.pct.toFixed(2)}% · Grade ${R.g} · ${R.pass?"PASS":"FAIL"}\nStrongest: ${R.hi.n} (${f1(R.hi.m)}/90) · Weakest: ${R.lo.n} (${f1(R.lo.m)}/90)`;try{await navigator.clipboard.writeText(tx);$("dm").textContent="Summary copied."}catch(e){$("dm").textContent="Copying isn’t available here. Select and copy the details from the page instead."}};
+$("sm").onclick=()=>{$("nm").value="Arunavo Das";$("rl").value="14";$("sc").value="A";[78,72,85,69,74,66,71].forEach((v,i)=>$("m"+i).value=v)};
+document.querySelectorAll("input").forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")$("go").click()}));
+const darkNow=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches};
+function themeUI(){const d=darkNow(),i=$("ti");i.innerHTML=d?"<i data-lucide=\"sun\"></i>":"<i data-lucide=\"moon\"></i>";document.querySelectorAll(".g-ti").forEach(e=>{e.innerHTML=i.innerHTML});if(window.lucide)window.lucide.createIcons();$("tg").setAttribute("aria-pressed",d);$("tg").title=d?"Switch to light mode":"Switch to dark mode";const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?"#171612":"#f8f8f6";i.classList.remove("spin");void i.offsetWidth;i.classList.add("spin")}
+function setTheme(t,x,y){
+  const h=document.documentElement,apply=()=>{h.dataset.theme=t;try{localStorage.setItem("ter:theme",t)}catch(e){}themeUI()};
+  if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+    const tr=document.startViewTransition(apply);
+    tr.ready.then(()=>{const r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));h.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:650,easing:"cubic-bezier(.65,0,.35,1)",pseudoElement:"::view-transition-new(root)"})}).catch(()=>{});
+  }else{h.classList.add("tx");apply();setTimeout(()=>h.classList.remove("tx"),700)}
+}
+$("tg").onclick=e=>{const r=e.currentTarget.getBoundingClientRect();setTheme(darkNow()?"light":"dark",r.left+r.width/2,r.top+r.height/2)};
+matchMedia("(prefers-color-scheme:dark)").addEventListener&&matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>{let saved=null;try{saved=localStorage.getItem("ter:theme")}catch(e){}if(!saved)themeUI()});
+themeUI();
+/* v3.2 motion touches */
+(function(){
+  const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");const t=e.target;setTimeout(()=>t.style.transitionDelay="0ms",1100)}}),{threshold:.06}):null;
+  document.querySelectorAll(".card").forEach((c,i)=>{c.classList.add("rv");c.style.transitionDelay=(i%3)*90+"ms";if(io)io.observe(c);else c.classList.add("in")});
+  const sp=$("sp");addEventListener("scroll",()=>{const h=document.documentElement.scrollHeight-innerHeight;sp.style.width=(h>0?scrollY/h*100:0)+"%"},{passive:true});
+  document.addEventListener("pointerdown",e=>{const b=e.target.closest("button.b");if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),k=document.createElement("span");k.className="rp";k.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(k);setTimeout(()=>k.remove(),700)});
+})();
+/* v3.3 tabs + animated graphs */
+function lock(){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("lk",["res","ch","ins","cmp"].includes(b.dataset.t)&&!last))}
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)}
+function go(t,quiet){
+  if(["res","ch","ins","cmp"].includes(t)&&!last){toast("Generate a result first");t="in"}
+  document.querySelectorAll(".tp").forEach(p=>p.classList.toggle("on",p.dataset.t===t));
+  document.querySelectorAll(".tab").forEach(b=>{const on=b.dataset.t===t;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+  if(t==="ch")playAnim();if(t==="stu")renderStu();if(t==="home")renderHome();
+  if(!quiet)window.scrollTo({top:Math.max(0,document.querySelector("main").offsetTop-6),behavior:"smooth"});
+}
+function renderAnim(R){
+  const W=440,H=260,L=34,Rr=20,T=28,B=40,bw=(W-L-Rr)/6,X=i=>L+i*bw,Y=v=>T+(H-T-B)*(1-v/90),pts=R.subs.map((s,i)=>[X(i),Y(s.m)]);
+  let d="M"+pts[0].join(" ");
+  for(let i=1;i<pts.length;i++){const[x0,y0]=pts[i-1],[x1,y1]=pts[i],m=(x0+x1)/2;d+=`C${m} ${y0} ${m} ${y1} ${x1} ${y1}`}
+  let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Animated line graph of subject marks"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#047857" stop-opacity=".45"/><stop offset="1" stop-color="#047857" stop-opacity="0"/></linearGradient></defs>`;
+  [0,30,60,90].forEach(v=>{g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===30?"#c2623d":"var(--line)"}"${v===30?' stroke-dasharray="5 5"':""}/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="var(--mut)">${v}</text>`});
+  g+=`<text x="${W-Rr}" y="${Y(30)-5}" text-anchor="end" font-size="10" fill="#c2623d">pass mark</text><path class="lc-area" d="${d}L${pts[6][0]} ${Y(0)}L${pts[0][0]} ${Y(0)}Z" fill="url(#ag)"/><path class="lc-line" pathLength="1" d="${d}" fill="none" stroke="#047857" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  R.subs.forEach((s,i)=>{const[x,y]=pts[i];g+=`<circle class="lc-pt" style="--i:${i}" cx="${x}" cy="${y}" r="6.5" fill="${lvlc(s.p)}" stroke="var(--card)" stroke-width="2.5"/><text class="lc-v" style="--i:${i}" x="${x}" y="${y-13}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${f1(s.m)}</text><text x="${x}" y="${H-16}" text-anchor="middle" font-size="11" fill="var(--mut)">${SH[i]}</text>`});
+  $("lcw").innerHTML=g+"</svg>";
+  $("race").innerHTML=R.sorted.map((s,i)=>`<div class="rr"><span>${s.n}</span><div class="rt2"><div class="rf2" style="--w:${s.p}%;--i:${i};--c:${lvlc(s.p)};--c2:#d4a017"></div></div><b data-v="${s.m}" data-i="${i}">0</b></div>`).join("");
+}
+function playAnim(){
+  const box=$("anim");if(!box||!last)return;
+  const tok=playAnim.k=(playAnim.k||0)+1;
+  box.classList.remove("go");void box.offsetWidth;box.classList.add("go");
+  const t0=performance.now();
+  document.querySelectorAll("#race b").forEach(b=>{const v=+b.dataset.v,dl=b.dataset.i*130;b.textContent="0";
+    (function tick(t){if(tok!==playAnim.k)return;const k=Math.min(Math.max((t-t0-dl)/1500,0),1),e=1-Math.pow(1-k,3);b.textContent=f1(k<1?Math.round(v*e*2)/2:v);if(k<1)requestAnimationFrame(tick)})(t0)});
+}
+$("tabs").onclick=e=>{const b=e.target.closest(".tab");if(b)go(b.dataset.t)};
+$("rplay").onclick=playAnim;
+lock();
+/* v3.4 history, editing, logo, CSV, accessibility, offline */
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(Array.isArray(r)?r[0]:(r||0),w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let storeOK=LS.set("ter:t","1"),curId=null,SCHOOL=(LS.get("ter:school","SM")||"SM").replace(/^BMHS$/,"SM").slice(0,24),logoURL=LS.get("ter:logo",""),logoImg=null,logoReady=Promise.resolve(false),hist=[];
+try{hist=JSON.parse(LS.get("ter:history","[]")).filter(h=>h&&Array.isArray(h.marks)&&h.marks.length===7&&h.marks.every(m=>typeof m==="number"&&m>=0&&m<=90)).map(h=>{const w=h.marks.reduce((a,b)=>a+b,0),tot=w+70;return{id:String(h.id||Math.random().toString(36).slice(2)).slice(0,30),ts:+h.ts||Date.now(),name:String(h.name||"").slice(0,60),roll:String(h.roll||"").slice(0,20),sec:String(h.sec||"").slice(0,20),exam:String(h.exam||"TEST EXAMINATION").slice(0,28),marks:h.marks,tot,pct:tot/7,g:gr(tot/7),pass:h.marks.every(m=>m>=30)}})}catch(e){hist=[]}
+const initials=()=>SCHOOL.length<=5?SCHOOL.toUpperCase():SCHOOL.split(/\s+/).filter(Boolean).map(w=>w[0]).join("").slice(0,4).toUpperCase();
+function loadLogo(){logoImg=null;logoReady=Promise.resolve(false);if(/^data:image\//.test(logoURL)){const im=new Image();logoReady=new Promise(r=>{im.onload=()=>r(true);im.onerror=()=>r(false)});im.src=logoURL;logoImg=im}}
+function applyBrand(){
+  const ok=/^data:image\//.test(logoURL);
+  [$("hl"),$("lp"),$("gl"),$("gl2"),$("gl3"),$("gl4")].forEach(el=>{el.textContent="";if(ok){const i=document.createElement("img");i.src=logoURL;i.alt=el.id==="lp"?"":"School logo";el.appendChild(i)}else el.textContent=initials()});
+  $("sn").value=SCHOOL;$("lr").disabled=!ok;
+  if(last)drawPrev(last);
+}
+function persist(){if(!LS.set("ter:history",JSON.stringify(hist)))storeOK=false;updateStatus()}
+function updateStatus(){$("hs").textContent=storeOK?`${hist.length} result${hist.length===1?"":"s"} saved on this device.`:"Saving isn’t available in this view, so results are kept only until you close the page."}
+function saveRec(R){
+  const old=hist.find(h=>h.id===curId),same=old&&old.name===R.name&&old.roll===R.roll&&old.sec===R.sec,id=same?curId:("r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),i=hist.findIndex(h=>h.id===id);
+  const rec={id,ts:i>=0?hist[i].ts:Date.now(),name:R.name,roll:R.roll,sec:R.sec,exam:R.exam,marks:R.marks.slice(),tot:R.tot,pct:R.pct,g:R.g,pass:R.pass};
+  if(i>=0)hist[i]=rec;else hist.unshift(rec);
+  curId=id;persist();renderHist();
+}
+function updateEditUI(){const on=!!curId,h=hist.find(x=>x.id===curId);$("go").textContent=on?"Update Result":"Generate Result";$("eb").hidden=!on;if(on)$("eb").textContent="Editing a saved result"+(h?" for "+h.name:"")+". Changes update it. Use Reset to start a new one."}
+function fillForm(h){$("nm").value=h.name;$("rl").value=h.roll;$("sc").value=h.sec;$("ex").value=h.exam==="TEST EXAMINATION"?"":h.exam;S.forEach((_,i)=>{$("m"+i).value=h.marks[i];$("m"+i).classList.remove("err")});document.querySelectorAll("#fm .err").forEach(e=>e.classList.remove("err"))}
+function renderHist(){
+  const q=($("hq").value||"").trim().toLowerCase(),list=hist.filter(h=>mine(h)&&(!q||(h.name+" "+h.roll+" "+h.sec).toLowerCase().includes(q))),nv=hist.filter(mine).length;
+  $("hn").textContent=nv?`${nv} saved result${nv>1?"s":""}${q?` · ${list.length} match${list.length===1?"":"es"}`:""}`:"";
+  $("hlist").innerHTML=list.length?list.map(h=>{const d=new Date(h.ts).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}),n=esc(h.name),id=esc(h.id);
+    return `<div class="hi"><div class="hb"><b>${n}</b><span>Roll ${esc(h.roll)} · Section ${esc(h.sec)} · ${esc(h.exam)} · ${d}</span></div><div class="hs"><b>${f1(h.tot)}/700</b><span>${h.pct.toFixed(1)}% · <i class="gp">${h.g}</i></span></div><div class="ha"><button class="b" data-a="v" data-id="${id}" aria-label="View result for ${n}">View</button><button class="b" data-a="e" data-id="${id}" aria-label="Edit marks for ${n}">Edit marks</button><button class="b" data-a="d" data-id="${id}" aria-label="Delete result for ${n}">Delete</button></div></div>`}).join(""):`<p class="cap" style="text-align:left">${nv?"No results match your search.":"No saved results yet. Generate a result and it is saved here automatically."}</p>`;
+  {const u=curStu();if(u)$("hlist").querySelectorAll(".hi").forEach((el,i)=>{const h=list[i];if(h&&sKey(h.roll,h.sec)!==u.key)el.querySelectorAll('[data-a="e"],[data-a="d"]').forEach(b=>b.remove())})}
+  updateStatus();
+}
+function confirmBox(t,m,ok){return new Promise(res=>{const md=$("mdl"),prev=document.activeElement;$("mt").textContent=t;$("mm").textContent=m;$("mo").textContent=ok||"Confirm";md.hidden=false;$("mc").focus();
+  const kd=e=>{if(e.key==="Escape"){e.preventDefault();done(false)}else if(e.key==="Tab"){e.preventDefault();const f=[$("mc"),$("mo")],i=f.indexOf(document.activeElement);f[(i+(e.shiftKey?-1:1)+2)%2].focus()}};
+  const done=v=>{md.hidden=true;md.removeEventListener("keydown",kd);md.onclick=null;$("mo").onclick=$("mc").onclick=null;if(prev&&prev.focus)prev.focus();res(v)};
+  md.addEventListener("keydown",kd);md.onclick=e=>{if(e.target===md)done(false)};$("mo").onclick=()=>done(true);$("mc").onclick=()=>done(false)})}
+async function askReset(){const dirty=last||[...document.querySelectorAll("#fm input")].some(i=>i.value);if(dirty&&!(await confirmBox("Start a new result?","This clears the form and the current result. Results already saved in your history are kept.","Yes, reset")))return;reset()}
+async function clearHist(){if(!hist.length){toast("History is already empty");return}if(await confirmBox("Delete all saved results?",`This permanently removes ${hist.length} saved result${hist.length>1?"s":""} from this device. Export a CSV first if you need a copy.`,"Delete all")){hist=[];curId=null;persist();renderHist();updateEditUI();toast("History cleared")}}
+function csvCell(v){let t=String(v==null?"":v);if(/^[=+\-@\t\r]/.test(t))t="'"+t;return /[",\n\r]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t}
+function exportCSV(){
+  if(!hist.length){toast("No saved results to export");return}
+  const head=["Name","Roll","Section","Examination","Date",...S,"Written (630)","Internal","Total (700)","Percentage","Grade","Result"];
+  const rows=hist.map(h=>{const w=h.marks.reduce((a,b)=>a+b,0),t=w+70;return[h.name,h.roll,h.sec,h.exam,new Date(h.ts).toLocaleString("en-GB"),...h.marks,w,70,t,(t/7).toFixed(2),gr(t/7),h.marks.every(m=>m>=30)?"PASS":"FAIL"]});
+  const csv="\ufeff"+[head,...rows].map(r=>r.map(csvCell).join(",")).join("\r\n");
+  save(new Blob([csv],{type:"text/csv;charset=utf-8"}),"csv","Test_Examination_Results.csv");
+}
+function a11y(R){
+  const L=R.subs.map(s=>s.n+" "+f1(s.m)).join(", "),set=(q,t)=>document.querySelectorAll(q).forEach(e=>{e.setAttribute("role","img");e.setAttribute("aria-label",t)});
+  set("#ch svg","Column chart of marks out of 90: "+L);set("#lcw svg","Line graph of marks out of 90: "+L);
+  set("#pie svg","Pie chart of share of written marks: "+R.subs.map(s=>s.n+" "+(R.w?(s.m/R.w*100).toFixed(1):"0")+" percent").join(", "));
+  set("#pie2 svg","Pie chart of the 700 total: written "+f1(R.w)+", internal 70, marks lost "+f1(630-R.w));set("#rad svg","Seven-sided radar chart of marks out of 90: "+L);
+  $("live").textContent=`Result ready for ${R.name}: ${f1(R.tot)} out of 700, ${R.pct.toFixed(1)} percent, grade ${R.g}, ${R.pass?"pass":"fail"}.`;
+}
+/* events */
+$("hq").oninput=renderHist;
+$("hlist").onclick=async e=>{const b=e.target.closest("[data-a]");if(!b)return;const h=hist.find(x=>x.id===b.dataset.id);if(!h)return;
+  if(b.dataset.a==="v"){fillForm(h);curId=h.id;updateEditUI();last=calc({name:h.name,roll:h.roll,sec:h.sec,exam:h.exam,marks:h.marks.slice()});show(last)}
+  else if(b.dataset.a==="e"){fillForm(h);curId=h.id;last=null;$("res").style.display="none";lock();updateEditUI();go("in");toast("Editing "+h.name);setTimeout(()=>$("m0").focus(),350)}
+  else if(await confirmBox("Delete this result?",`The saved result for ${h.name} will be removed from this device.`,"Delete")){hist=hist.filter(x=>x.id!==h.id);if(curId===h.id){curId=null;updateEditUI()}persist();renderHist();toast("Result deleted")}};
+$("em").onclick=()=>{go("in");setTimeout(()=>$("m0").focus(),350)};
+$("ex1").onclick=$("ex2").onclick=exportCSV;$("hc").onclick=$("hc2").onclick=clearHist;
+$("sn").oninput=()=>{SCHOOL=$("sn").value.trim().slice(0,24)||"SM";LS.set("ter:school",SCHOOL);document.querySelectorAll(".lp:not(:has(img)),#hl:not(:has(img))").forEach(el=>el.textContent=initials());clearTimeout(applyBrand.t);applyBrand.t=setTimeout(()=>{if(last)drawPrev(last)},400)};
+$("lf").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(!/^image\//.test(f.type)||f.size>8e6){toast("Choose an image under 8 MB");return}
+  const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d"),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,256,256);logoURL=c.toDataURL("image/png");if(!LS.set("ter:logo",logoURL))toast("Couldn’t save the logo, but it will be used for now");else toast("Logo updated");loadLogo();applyBrand()};im.onerror=()=>toast("That image couldn’t be read");im.src=rd.result};rd.readAsDataURL(f)};
+$("lr").onclick=async()=>{if(await confirmBox("Remove the school logo?","The result card will go back to showing the school’s initials.","Remove")){logoURL="";LS.del("ter:logo");loadLogo();applyBrand()}};
+/* tabs: roving focus, ids, shortcuts */
+document.querySelectorAll(".tab").forEach(b=>{b.id="tab-"+b.dataset.t;b.setAttribute("aria-controls","tp-"+b.dataset.t);const on=b.classList.contains("on");b.tabIndex=on?0:-1;b.setAttribute("aria-selected",on)});
+document.querySelectorAll(".tp").forEach(p=>{p.id="tp-"+p.dataset.t;p.setAttribute("role","tabpanel");p.tabIndex=-1;p.setAttribute("aria-labelledby","tab-"+p.dataset.t)});
+$("tabs").addEventListener("keydown",e=>{const t=[...document.querySelectorAll(".tab")],i=t.indexOf(document.activeElement);if(i<0)return;let n=null;if(e.key==="ArrowRight")n=(i+1)%t.length;else if(e.key==="ArrowLeft")n=(i-1+t.length)%t.length;else if(e.key==="Home")n=0;else if(e.key==="End")n=t.length-1;if(n!==null){e.preventDefault();t[n].tabIndex=0;t[n].focus();t[n].scrollIntoView({block:"nearest",inline:"nearest"})}});
+document.addEventListener("keydown",e=>{const m=/^Digit([1-8])$/.exec(e.code||"");if(e.altKey&&m){e.preventDefault();const t=[...document.querySelectorAll(".tab")][+m[1]-1];if(t)go(t.dataset.t)}else if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();$("go").click()}});
+[["nm","e_nm"],["rl","e_rl"],["sc","e_sc"],...S.map((_,i)=>["m"+i,"e"+i])].forEach(([a,b])=>{$(a).setAttribute("aria-describedby",b);$(b).setAttribute("role","alert")});$("ce").setAttribute("role","alert");
+/* offline */
+function regSW(){try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)&&!window.claude)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
+addEventListener("load",regSW);addEventListener("offline",()=>toast("You’re offline. Calculations still work."));addEventListener("online",()=>toast("Back online"));
+loadLogo();applyBrand();renderHist();updateEditUI();
+/* v6.0 student login */
+var students=[],sess="",showAll=false,fails={};
+var FB_CFG=!!(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey&&!/YOUR_/.test(window.FIREBASE_CONFIG.apiKey)),fbOn=false,FBA=null,fbBusy=false,want=null,teacher=null,view="choose",authFail=false;
+function sKey(r,sc){return String(r).trim().toLowerCase()+"|"+String(sc).trim().toLowerCase()}
+function curStu(){return(students||[]).find(u=>u.id===sess)||null}
+function mine(h){const u=curStu();return !u||showAll||sKey(h.roll,h.sec)===u.key}
+function sIni(n){return n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"?"}
+async function hashPin(pin,salt){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+pin));return[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,"0")).join("")}catch(e){let h=5381;for(const ch of salt+":"+pin)h=((h<<5)+h+ch.charCodeAt(0))>>>0;return"f"+h}}
+function saveStu(){LS.set("ter:stu",JSON.stringify(students))}
+function sErr(m){$("st_e").textContent=m||""}
+function prefillStu(u){$("nm").value=u.name;$("rl").value=u.roll;$("sc").value=u.sec}
+function updChip(){const u=curStu(),c=$("uc");c.hidden=!u;c.textContent="";if(!u)return;const a=document.createElement("span");a.className="ua";a.textContent=sIni(u.name);const n=document.createElement("span");n.className="un";n.textContent=u.name.split(" ")[0];c.append(a,n);c.setAttribute("aria-label","Open profile for "+u.name)}
+function renderStu(){
+  const u=curStu();gateUpdate();$("sli").hidden=!u;updChip();if(!u)return;
+  const ml=hist.filter(h=>sKey(h.roll,h.sec)===u.key);
+  $("st_av").textContent=sIni(u.name);$("st_nm").textContent=u.name;$("st_meta").textContent="Roll "+u.roll+" · Section "+u.sec;
+  $("st_n").textContent=ml.length;$("st_best").textContent=ml.length?Math.max(...ml.map(h=>h.pct)).toFixed(1)+"%":"–";$("st_last").textContent=ml.length?f1(ml[0].tot)+"/700":"–";$("st_all").checked=showAll;
+}
+function stuMode(up){$("sg1").classList.toggle("on",!up);$("sg2").classList.toggle("on",up);if(fbOn){$("fin").hidden=true;$("fup").hidden=true;$("fbs").hidden=false;$("fb_in").hidden=up;$("fb_up").hidden=!up}else{$("fbs").hidden=true;$("fin").hidden=up;$("fup").hidden=!up}sErr("")}
+$("sg1").onclick=()=>stuMode(false);$("sg2").onclick=()=>stuMode(true);
+async function signIn(){
+  const r=$("st_roll").value.trim(),sc=$("st_sec").value.trim(),pin=$("st_pin").value.trim();
+  if(!r||!sc||!pin){sErr("Enter your roll number, section and PIN.");return}
+  const k=sKey(r,sc),f=fails[k]||{n:0,until:0};
+  if(Date.now()<f.until){sErr("Too many attempts. Try again in "+Math.ceil((f.until-Date.now())/1000)+" seconds.");return}
+  const u=students.find(x=>x.key===k);
+  if(!u||await hashPin(pin,u.salt)!==u.hash){f.n++;if(f.n>=5){f.until=Date.now()+30000;f.n=0}fails[k]=f;sErr("Roll, section or PIN is incorrect.");return}
+  fails[k]={n:0,until:0};sess=u.id;LS.set("ter:ses",sess);$("st_pin").value="";sErr("");prefillStu(u);renderStu();renderHist();renderHome();go("home",true);toast("Welcome, "+u.name.split(" ")[0]+"!");
+}
+async function signUp(){
+  const nm=$("st_name").value.trim().replace(/\s+/g," "),r=$("st_roll2").value.trim(),sc=$("st_sec2").value.trim(),p1=$("st_pin2").value.trim(),p2=$("st_pin3").value.trim();
+  if(nm.length<2||!r||!sc){sErr("Enter your full name, roll number and section.");return}
+  if(!/^\d{4,6}$/.test(p1)){sErr("Your PIN must be 4 to 6 digits.");return}
+  if(p1!==p2){sErr("The two PINs don’t match.");return}
+  const k=sKey(r,sc);if(students.some(x=>x.key===k)){sErr("A profile for this roll and section already exists on this device. Sign in instead.");return}
+  const salt=Array.from(crypto.getRandomValues?crypto.getRandomValues(new Uint8Array(8)):[1,2,3,4,5,6,7,8],v=>v.toString(16).padStart(2,"0")).join("");
+  const u={id:"u"+Date.now().toString(36),name:nm,roll:r,sec:sc,key:k,salt,hash:await hashPin(p1,salt)};
+  students.push(u);saveStu();sess=u.id;LS.set("ter:ses",sess);["st_name","st_roll2","st_sec2","st_pin2","st_pin3"].forEach(i=>$(i).value="");sErr("");prefillStu(u);stuMode(false);renderStu();renderHist();renderHome();go("home",true);toast("Account created. Welcome, "+nm.split(" ")[0]+"!");
+}
+$("st_in").onclick=signIn;$("st_up").onclick=signUp;
+["st_roll","st_sec","st_pin"].forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter")signIn()}));
+["st_name","st_roll2","st_sec2","st_pin2","st_pin3"].forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter")signUp()}));
+$("st_forgot").onclick=async()=>{
+  const r=$("st_roll").value.trim(),sc=$("st_sec").value.trim(),u=r&&sc?students.find(x=>x.key===sKey(r,sc)):null;
+  if(!u){sErr("Type your roll number and section above first, then choose Forgot PIN.");return}
+  if(await confirmBox("Reset this profile?","This removes the student profile for roll "+u.roll+", section "+u.sec+" from this device so you can create it again with a new PIN. Saved results stay.","Reset profile")){students=students.filter(x=>x.id!==u.id);saveStu();$("st_pin").value="";sErr("");stuMode(true);$("st_roll2").value=u.roll;$("st_sec2").value=u.sec;toast("Profile reset. Create it again with a new PIN.")}
+};
+$("st_out").onclick=async()=>{reset();if(fbOn){try{await FBA.signOut()}catch(e){}students=[]}sess="";LS.set("ter:ses","");showAll=false;view="choose";renderStu();renderHist();stuMode(false);toast("Signed out")};
+$("st_del").onclick=async()=>{const u=curStu();if(!u)return;if(await confirmBox("Delete your profile?","Your profile and PIN will be removed from this device. Your saved results stay in History.","Delete profile")){students=students.filter(x=>x.id!==u.id);saveStu();reset();sess="";LS.set("ter:ses","");showAll=false;renderStu();renderHist();stuMode(false);toast("Profile deleted")}};
+$("st_all").onchange=e=>{showAll=e.target.checked;renderHist()};
+$("st_go1").onclick=()=>{const u=curStu();if(u)prefillStu(u,true);go("in");setTimeout(()=>$("m0").focus(),350)};
+$("st_go2").onclick=()=>go("hist");
+$("uc").onclick=()=>go("stu");
+try{students=JSON.parse(LS.get("ter:stu","[]"))||[]}catch(e){students=[]}
+sess=LS.get("ter:ses","");if(!curStu())sess="";if(FB_CFG&&!window.claude){students=[];sess=""}
+{const u=curStu();if(u)prefillStu(u)}
+updChip();renderHist();
+/* v7.0 entry gate + home */
+function greet(){const h=new Date().getHours();return h<12?"Good morning":h<17?"Good afternoon":"Good evening"}
+function ownRecs(){const u=curStu();return u?hist.filter(h=>sKey(h.roll,h.sec)===u.key):[]}
+function idnote(){const u=curStu(),n=$("idn");n.hidden=!u;n.textContent="";if(!u)return;const t=document.createElement("span");t.textContent="Entering marks as "+u.name+" · Roll "+u.roll+" · Section "+u.sec+". ";const b=document.createElement("button");b.className="b";b.type="button";b.style.cssText="padding:4px 12px;min-height:0;margin-left:6px";b.textContent="Not you? Sign out";b.onclick=()=>$("st_out").click();n.append(t,b)}
+function gateUpdate(){
+  const u=curStu(),t=!!teacher,app=!!u&&!t,v=t?"tsoon":app?"app":(view==="app"?"choose":view);
+  document.body.classList.toggle("gated",!app);
+  $("choose").hidden=v!=="choose";$("gate").hidden=v!=="sauth";$("tgate").hidden=v!=="tauth";$("tsoon").hidden=v!=="tsoon";
+  document.querySelectorAll("header,main,.ft").forEach(e=>{e.inert=!app});
+  ["nm","rl","sc"].forEach(i=>{$(i).readOnly=!!u});idnote();
+  if(!matchMedia("(pointer:coarse)").matches){const f=v==="sauth"?(fbOn?($("fb_in").hidden?$("fb_name"):$("fb_em")):($("fin").hidden?$("st_name"):$("st_roll"))):v==="tauth"?$("t_em"):null;if(f)setTimeout(()=>f.focus(),250)}
+}
+function openRec(h){fillForm(h);curId=h.id;updateEditUI();last=calc({name:h.name,roll:h.roll,sec:h.sec,exam:h.exam,marks:h.marks.slice()});show(last)}
+function openLatest(t){if(last){go(t);return}const h=ownRecs()[0];if(!h){toast("Enter your first marks to get started");go("in");return}openRec(h);if(t!=="res")setTimeout(()=>go(t),140)}
+function renderHome(){
+  const u=curStu();if(!u)return;
+  const L=ownRecs(),nv=L.length,lt=L[0];
+  $("hm_av").textContent=sIni(u.name);$("hm_hi").textContent=greet()+", "+u.name.split(" ")[0]+" 👋";
+  $("hm_meta").textContent="Roll "+u.roll+" · Section "+u.sec+" · "+new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+  $("hm_stats").innerHTML=[["Saved results",nv],["Average",nv?(L.reduce((a,h)=>a+h.pct,0)/nv).toFixed(1)+"%":"–"],["Best score",nv?Math.max(...L.map(h=>h.pct)).toFixed(1)+"%":"–"],["Latest grade",lt?lt.g:"–"]].map(([a,b])=>`<div class="st"><span>${a}</span><div>${b}</div></div>`).join("");
+  if(lt){const c=calc({name:lt.name,roll:lt.roll,sec:lt.sec,exam:lt.exam,marks:lt.marks.slice()});
+    $("hm_latest").innerHTML=`<div class="hl-top"><div><div class="hl-big">${f1(c.tot)}<small> / 700</small></div><div class="cap" style="text-align:left;margin:0">${c.pct.toFixed(2)}% · ${esc(lt.exam)} · ${new Date(lt.ts).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"})}</div></div><span class="seal" style="animation:none">★ Grade ${c.g}</span></div>`+c.subs.map(sb=>`<div class="mb"><span>${sb.sh}</span><div class="tr"><i style="width:${sb.p}%;background:${lvlc(sb.p)}"></i></div><b>${f1(sb.m)}</b></div>`).join("")+`<div class="btns"><button class="b p" id="hm_open" type="button">Open full result</button></div>`;
+    $("hm_open").onclick=()=>openRec(lt)}
+  else{$("hm_latest").innerHTML=`<p class="cap" style="text-align:left">No results yet. Enter your marks to see your score, grade and analysis here.</p><div class="btns"><button class="b p" id="hm_first" type="button"><i data-lucide="pencil"></i> Enter my marks</button></div>`;$("hm_first").onclick=()=>go("in")}
+  const pts=L.slice(0,8).reverse();
+  if(pts.length<2){$("hm_trend").innerHTML=`<p class="cap" style="text-align:left">${nv?"Add one more result to see your progress trend.":"Your progress will appear here after your first results."}</p>`}
+  else{const W=320,H=140,pl=28,pr=12,pt=16,pb=26,xs=i=>pl+i*(W-pl-pr)/(pts.length-1),mn=Math.max(0,Math.floor(Math.min(...pts.map(h=>h.pct))/10)*10-10),mx=Math.min(100,Math.ceil(Math.max(...pts.map(h=>h.pct))/10)*10+10),ys=v=>pt+(H-pt-pb)*(1-(v-mn)/Math.max(1,mx-mn));
+    let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Percentage trend across your saved results">`;
+    [mn,(mn+mx)/2,mx].forEach(v=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)"/><text x="${pl-5}" y="${ys(v)+4}" text-anchor="end" fill="var(--mut)">${Math.round(v)}</text>`});
+    g+=`<polyline points="${pts.map((h,i)=>xs(i)+","+ys(h.pct)).join(" ")}" fill="none" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+    pts.forEach((h,i)=>{g+=`<circle cx="${xs(i)}" cy="${ys(h.pct)}" r="4.5" fill="${lvlc(h.pct)}" stroke="var(--card)" stroke-width="2"/>`});
+    const d=pts[pts.length-1].pct-pts[0].pct;$("hm_trend").innerHTML=g+`</svg><p class="cap">${d>=0?"Up":"Down"} ${Math.abs(d).toFixed(1)} points across ${pts.length} results</p>`}
+}
+$("hm_qa").onclick=e=>{const b=e.target.closest("[data-go]");if(!b)return;const t=b.dataset.go;["res","ch","ins","cmp"].includes(t)?openLatest(t):go(t)};
+$("hm_new").onclick=()=>{const u=curStu();if(u)prefillStu(u);go("in");setTimeout(()=>$("m0").focus(),350)};
+$("hm_last").onclick=()=>openLatest("res");
+$("tg2").onclick=$("tg").onclick;
+
+/* v8.0 portals + Firebase Authentication (roles verified by custom claim / Firestore profile; enforced by Firestore rules) */
+async function realAdapter(){
+  try{
+    const B="https://www.gstatic.com/firebasejs/10.12.2/",[ap,au,fs]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]);
+    const app=ap.initializeApp(window.FIREBASE_CONFIG),auth=au.getAuth(app),db=fs.getFirestore(app);
+    return{async init(){return true},onAuth(cb){au.onAuthStateChanged(auth,cb)},
+      async signIn(e,p){return(await au.signInWithEmailAndPassword(auth,e,p)).user},
+      async signUp(e,p){return(await au.createUserWithEmailAndPassword(auth,e,p)).user},
+      async signOut(){await au.signOut(auth)},async reset(e){await au.sendPasswordResetEmail(auth,e)},
+      async claims(u){return(await u.getIdTokenResult(true)).claims},
+      async getProfile(id){const d=await fs.getDoc(fs.doc(db,"users",id));return d.exists()?d.data():null},
+      async createProfile(id,d){await fs.setDoc(fs.doc(db,"users",id),{role:"student",name:d.name,roll:d.roll,sec:d.sec,createdAt:fs.serverTimestamp()})},
+      async deleteCurrent(){if(auth.currentUser)await au.deleteUser(auth.currentUser)}};
+  }catch(e){return null}
+}
+function fbMsg(e){const c=(e&&(e.code||e.message))||"";
+  if(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c))return"Email or password is incorrect.";
+  if(/email-already/.test(c))return"An account with this email already exists. Sign in instead.";
+  if(/weak-password/.test(c))return"Your password must be at least 6 characters.";
+  if(/invalid-email/.test(c))return"Enter a valid email address.";
+  if(/too-many/.test(c))return"Too many attempts. Please try again later.";
+  if(/network/.test(c))return"Network error. Check your connection and try again.";
+  if(/permission-denied/.test(c))return"You don’t have permission to do that.";
+  return"Something went wrong. Please try again."}
+function portalMsg(w,m){if(w==="teacher")$("t_e").textContent=m||"";else sErr(m)}
+function clearAuthState(){teacher=null;if(fbOn){students=[];sess=""}}
+async function applyUser(user){
+  if(fbBusy)return;const exp=want;want=null;
+  if(!user){clearAuthState();gateUpdate();return}
+  let role=null,prof=null;
+  try{const c=await FBA.claims(user);if(c&&c.role==="teacher")role="teacher";else{prof=await FBA.getProfile(user.uid);if(prof&&prof.role==="student")role="student"}}
+  catch(e){portalMsg(exp,"We couldn’t verify your account. Check your connection and try again.");try{await FBA.signOut()}catch(x){}clearAuthState();gateUpdate();return}
+  const deny=async m=>{portalMsg(exp,m);if(!exp)toast(m);try{await FBA.signOut()}catch(x){}clearAuthState();gateUpdate()};
+  if(!role){await deny("This account has no valid role. Please contact your school administrator.");return}
+  if(exp&&role!==exp){await deny(exp==="student"?"This is a teacher account. Please use the Teacher portal.":"This account isn’t authorised for the Teacher portal.");return}
+  if(role==="teacher"){students=[];sess="";teacher={uid:user.uid,email:user.email||""};$("t_who").textContent=teacher.email||"Teacher";$("t_pw").value="";portalMsg("teacher","");gateUpdate();return}
+  teacher=null;const roll=String(prof.roll||""),sec=String(prof.sec||""),u={id:user.uid,name:String(prof.name||"Student"),roll,sec,key:sKey(roll,sec),fb:true};
+  students=[u];sess=u.id;["fb_pw","fb_pw2","fb_pw3"].forEach(i=>$(i).value="");sErr("");prefillStu(u);renderStu();renderHist();renderHome();go("home",true);gateUpdate();
+  if(exp)toast("Welcome, "+u.name.split(" ")[0]+"!");
+}
+async function fbSignIn(role,em,pw){
+  if(!em||!pw){portalMsg(role,"Enter your email and password.");return}
+  portalMsg(role,"");want=role;
+  try{await FBA.signIn(em,pw)}catch(e){want=null;portalMsg(role,fbMsg(e))}
+}
+async function fbSignUp(){
+  const nm=$("fb_name").value.trim().replace(/\s+/g," "),r=$("fb_roll").value.trim(),sc=$("fb_sec").value.trim(),em=$("fb_em2").value.trim(),p1=$("fb_pw2").value,p2=$("fb_pw3").value;
+  if(nm.length<2||!r||!sc||!em){sErr("Enter your full name, roll number, section and email.");return}
+  if(p1.length<6){sErr("Your password must be at least 6 characters.");return}
+  if(p1!==p2){sErr("The two passwords don’t match.");return}
+  sErr("");fbBusy=true;want="student";let user=null;
+  try{user=await FBA.signUp(em,p1);await FBA.createProfile(user.uid,{name:nm,roll:r,sec:sc})}
+  catch(e){fbBusy=false;want=null;try{if(user)await FBA.deleteCurrent()}catch(x){}try{await FBA.signOut()}catch(x){}sErr(fbMsg(e));return}
+  ["fb_name","fb_roll","fb_sec","fb_em2","fb_pw2","fb_pw3"].forEach(i=>$(i).value="");fbBusy=false;await applyUser(user);
+}
+async function resetPw(em,role){if(!em){portalMsg(role,"Type your email above first, then choose Forgot password.");return}try{await FBA.reset(em);portalMsg(role,"");toast("If that email has an account, a reset link has been sent.")}catch(e){portalMsg(role,fbMsg(e))}}
+async function logoutAll(){try{if(fbOn)await FBA.signOut()}catch(e){}teacher=null;if(fbOn){students=[];sess=""}view="choose";gateUpdate()}
+function modeUI(){
+  const dis=FB_CFG&&!window.claude&&!fbOn;
+  $("st_note").textContent=fbOn?"Secure sign-in with Firebase Authentication. Your role is verified on the server.":dis?"We couldn’t reach the sign-in service. Check your connection and reload the page.":"Demo mode: Firebase isn’t set up yet, so your profile and PIN are stored on this device only. This is not a secure account system.";
+  $("t_note").textContent=fbOn?"Only accounts approved by your school administrator can open the Teacher portal.":dis?"We couldn’t reach the sign-in service. Check your connection and reload the page.":"Teacher sign-in needs Firebase Authentication. It is not available in demo mode.";
+  $("st_del").hidden=fbOn;
+  document.querySelectorAll("#t_in,#t_forgot,#t_em,#t_pw").forEach(e=>{e.disabled=!fbOn});
+  document.querySelectorAll("#fb_signin,#fb_signup,#fb_forgot").forEach(e=>{e.disabled=dis});
+}
+$("pick_s").onclick=()=>{view="sauth";stuMode(false);gateUpdate()};
+$("pick_t").onclick=()=>{view="tauth";gateUpdate()};
+$("bk_s").onclick=()=>{view="choose";sErr("");gateUpdate()};
+$("bk_t").onclick=()=>{view="choose";portalMsg("teacher","");gateUpdate()};
+$("t_back").onclick=logoutAll;$("t_out").onclick=async()=>{await logoutAll();toast("Logged out")};
+$("t_in").onclick=()=>fbSignIn("teacher",$("t_em").value.trim(),$("t_pw").value);
+$("t_forgot").onclick=()=>resetPw($("t_em").value.trim(),"teacher");
+["t_em","t_pw"].forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter")$("t_in").click()}));
+$("fb_signin").onclick=()=>fbSignIn("student",$("fb_em").value.trim(),$("fb_pw").value);
+$("fb_signup").onclick=fbSignUp;$("fb_forgot").onclick=()=>resetPw($("fb_em").value.trim(),"student");
+["fb_em","fb_pw"].forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter")$("fb_signin").click()}));
+["fb_name","fb_roll","fb_sec","fb_em2","fb_pw2","fb_pw3"].forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter")fbSignUp()}));
+[$("tg3"),$("tg4"),$("tg5")].forEach(b=>b.onclick=$("tg").onclick);
+async function initAuth(){
+  if(FB_CFG&&!window.claude){FBA=window.__FB_ADAPTER||await realAdapter();fbOn=!!(FBA&&await FBA.init())}
+  stuMode(false);modeUI();
+  if(fbOn)FBA.onAuth(u=>applyUser(u));
+  gateUpdate();
+}
+initAuth();
+renderStu();renderHome();go("home",true);
+</script>
+
+<script>
+(function(){function paintLucide(){if(window.lucide&&typeof window.lucide.createIcons==="function")window.lucide.createIcons({attrs:{"aria-hidden":"true",focusable:"false"}})}document.addEventListener("DOMContentLoaded",paintLucide);if(window.MutationObserver){new MutationObserver(function(){paintLucide()}).observe(document.body,{childList:true,subtree:true})}})();
+</script>
+</body>
+</html>
